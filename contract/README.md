@@ -42,7 +42,7 @@
 **정희재 (추천 엔진, 가격, Gemini)**
 - 함수 모양: `recommend(result: InferenceResult, region: Region, opts?) => Recommendation`
 - 지역 태그를 누르면 화면이 이 함수를 다시 부릅니다. 그러니 빠르고 순수한 함수(같은 입력 → 같은 출력)로 만듭니다.
-- 구현은 [`recommend/`](../recommend/README.md)에 있습니다. 제안서에 없어서 정한 해석 5가지도 거기 적어 두었습니다.
+- 구현은 [`recommend/`](../recommend/README.md)에 있습니다. 제안서에 없어서 정한 해석 6가지도 거기 적어 두었습니다.
 - `mocks/recommendation.*.json`은 실제 엔진이 만든 출력입니다(`node recommend/make-mocks.ts`). 엔진 규칙을 바꾸면 이 명령으로 다시 만듭니다.
 
 **김근호·최현정 (화면)**

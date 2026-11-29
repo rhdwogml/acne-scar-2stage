@@ -3,7 +3,7 @@
  *
  *  - 평균가: 같은 지역 · 같은 시술의 정가(1회 기준) 평균. 프로모션은 평균에서 뺀다.
  *  - 한 병원에 정가가 여러 줄이면 그 병원 안에서 먼저 평균을 내고, 병원 하나를 1표로 센다.
- *  - 프로모션: 그 달 최저 프로모션 가격을 평균과 따로 낸다.
+ *  - 프로모션: 그 달 1회 기준 프로모션 중 최저가를 평균과 따로 낸다. 패키지·묶음·용량 단위 이벤트가는 1회 가격처럼 보이면 안 되므로 뺀다.
  *  - 표본 부족: 정가를 낸 병원이 3곳 미만이면 평균 대신 "표본 부족"과 가격 범위.
  *  - 기준 월: 여러 달 데이터가 섞여 있으면 가장 최근 달만 쓴다.
  */
@@ -31,7 +31,7 @@ export function priceStat(entries: readonly PriceEntry[], region: Region, treatm
   const clinicPrices = [...byClinic.values()].map((v) => Math.round(v.reduce((s, x) => s + x, 0) / v.length));
   const n = clinicPrices.length;
 
-  const promos = latest.filter((e) => e.is_promotion).map((e) => e.price);
+  const promos = latest.filter((e) => e.is_promotion && e.price_unit === REGULAR_UNIT).map((e) => e.price);
 
   return {
     region,

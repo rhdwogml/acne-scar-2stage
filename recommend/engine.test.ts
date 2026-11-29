@@ -180,6 +180,18 @@ test("가격: 1회가 아닌 패키지 가격은 평균에 넣지 않음", () =>
   assert.equal(priceStat(prices, "천안", "filler").status, "no_data");
 });
 
+test("가격: 이벤트가 최저값은 1회 가격에서만 고른다 (패키지·묶음·용량 단위 제외)", () => {
+  const e = (price: number, price_unit: string, is_promotion: boolean): PriceEntry => ({
+    region: "강남", clinic: `병원${price}`, treatment_raw: "서브시전", treatment: "subcision", price, price_unit,
+    is_promotion, collected_month: "2026-11", source: "",
+  });
+  const p = priceStat([e(150000, "1회", false), e(90000, "1회", true), e(50000, "묶음 상품", true), e(30000, "1cc", true), e(70000, "3회 패키지", true)], "강남", "subcision");
+  assert.equal(p.promotion_min, 90000);
+  const onlyBundle = priceStat([e(50000, "묶음 상품", true)], "강남", "subcision");
+  assert.equal(onlyBundle.promotion_min, null, "1회 이벤트가가 없으면 표시하지 않음");
+  assert.equal(onlyBundle.status, "no_data");
+});
+
 test("가격: 한 병원의 여러 정가는 1곳으로 세고, 최근 달만 사용", () => {
   const e = (clinic: string, price: number, month = "2026-11"): PriceEntry => ({
     region: "수원", clinic, treatment_raw: "서브시전", treatment: "subcision", price, price_unit: "1회",
