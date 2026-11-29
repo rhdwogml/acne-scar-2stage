@@ -57,14 +57,18 @@ const HEADERS: Record<string, string[]> = {
   treatment_raw: ["treatment_raw", "시술명", "시술명·구성", "시술명/구성", "시술", "상품명"],
   treatment: ["treatment", "시술id", "id"],
   price: ["price", "가격", "금액"],
+  /** 가격이 "최저 50,000원~"처럼 글자로만 적힌 열 (price 칸이 비었을 때 씀) */
+  price_text: ["가격표기", "가격 표기", "표시가격"],
   regular: ["일반가", "정가", "정상가", "regular_price"],
   promo: ["이벤트가", "할인가", "프로모션가", "event_price", "promotion_price"],
   is_promotion: ["is_promotion", "이벤트", "프로모션", "이벤트여부", "할인여부"],
   price_unit: ["price_unit", "단위", "가격기준", "가격단위"],
   sessions: ["시술횟수", "횟수", "sessions"],
   vat: ["vat", "부가세"],
-  source: ["source", "출처", "url", "링크"],
-  date: ["checked_date", "collected_month", "확인일", "수집일", "날짜", "date"],
+  source: ["source", "출처", "url", "링크", "출처url", "출처 URL"],
+  date: ["checked_date", "collected_month", "확인일", "수집일", "수집날짜", "수집 날짜", "날짜", "date"],
+  /** --category 로 고를 때 보는 큰 분류 (예: "흉터 치료") */
+  category: ["구분", "카테고리", "category"],
 };
 
 /** 공백, 괄호 안 설명("(원)"), 대소문자를 무시하고 비교 */
@@ -85,7 +89,8 @@ export function mapHeaders(head: string[]): Record<string, number> {
 
 /** "115,000원", "11.5만", "11만 5천원" → 115000. 범위("59,000~99,000")나 글자는 null */
 export function parsePrice(v: string): number | null {
-  const s = v.replace(/\s+/g, "").replace(/원$/, "");
+  // "최저 50,000원~"(최저가 표기)은 그 최저가로 읽는다
+  const s = v.replace(/\s+/g, "").replace(/^최저/, "").replace(/~$/, "").replace(/원$/, "");
   if (!s || /[~\-–]/.test(s.replace(/^-/, ""))) return null;
   const man = s.match(/^(\d+(?:\.\d+)?)만(?:(\d+)천)?$/);
   if (man) return Math.round(parseFloat(man[1]) * 10000 + (man[2] ? +man[2] * 1000 : 0));
@@ -205,6 +210,8 @@ export interface ImportOptions {
    *   - 정가 없이 이벤트가만 있으면 그 가격을 정가로도 넣는다
    */
   demo?: boolean;
+  /** 구분 열에 이 글자가 든 행만 쓴다 (예: "흉터"). 구분 열이 없는 파일에는 적용하지 않는다 */
+  category?: string;
 }
 
 /** --demo: 가격 기준을 1회로 맞춘다. N회 패키지면 [나눈 가격, "1회"] */
@@ -222,7 +229,7 @@ export function importTable(table: Table, file: string, classify: ReturnType<typ
   const get = (r: string[], k: string) => (col[k] !== undefined ? (r[col[k]] ?? "").trim() : "");
 
   const missing = ["clinic", "treatment_raw"].filter((k) => col[k] === undefined);
-  if (col.price === undefined && col.regular === undefined && col.promo === undefined) missing.push("price(또는 일반가·이벤트가)");
+  if (col.price === undefined && col.price_text === undefined && col.regular === undefined && col.promo === undefined) missing.push("price(또는 일반가·이벤트가)");
   if (missing.length) throw new Error(`${file}: 머리글에서 ${missing.join(", ")} 열을 찾지 못했습니다. 머리글: ${head.join(" | ")}`);
 
   rows.forEach((r, i) => {
@@ -233,10 +240,15 @@ export function importTable(table: Table, file: string, classify: ReturnType<typ
       res.review.push({ file, row: rowNo, clinic, treatment_raw: raw, price, reason, candidates: candidates.join(" ") });
 
     // 한 행에서 나오는 가격들: [가격 글자, 이벤트 여부]
+    if (opts.category && col.category !== undefined && !get(r, "category").includes(opts.category)) return;
+
+    // 이벤트 여부 열이 아예 없는 파일은 정가로 본다
+    const promoOf = () => (col.is_promotion === undefined ? false : parseBool(get(r, "is_promotion")));
     const prices: [string, boolean | null][] = [];
     if (get(r, "regular")) prices.push([get(r, "regular"), false]);
     if (get(r, "promo")) prices.push([get(r, "promo"), true]);
-    if (get(r, "price")) prices.push([get(r, "price"), parseBool(get(r, "is_promotion"))]);
+    const single = get(r, "price") || get(r, "price_text");
+    if (single) prices.push([single, promoOf()]);
     const shown = prices.map((p) => p[0]).join(" / ");
 
     if (!clinic || !raw) return review(shown, "병원명 또는 시술명 없음");
@@ -331,13 +343,20 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     return i >= 0 ? args[i + 1] : undefined;
   };
   const demo = args.includes("--demo");
-  const flagged = new Set(["--region", "--month", "--out", "--review"].flatMap((f) => {
-    const i = args.indexOf(f);
-    return i >= 0 ? [i, i + 1] : [];
-  }));
-  const files = args.filter((a, i) => !flagged.has(i) && a !== "--demo");
+  // --region·--month·--category 는 그 뒤에 나오는 파일들에 적용된다 (파일마다 지역이 다를 때)
+  const files: { path: string; opts: ImportOptions }[] = [];
+  const cur: ImportOptions = { demo };
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === "--demo") continue;
+    if (a === "--region") cur.region = args[++i];
+    else if (a === "--month") cur.month = args[++i];
+    else if (a === "--category") cur.category = args[++i];
+    else if (a === "--out" || a === "--review") i++;
+    else files.push({ path: a, opts: { ...cur } });
+  }
   if (files.length === 0) {
-    console.log("사용법: node data/import-prices.ts 파일.xlsx 파일.csv [--region 천안] [--month 2026-11] [--out data/prices.json] [--demo]");
+    console.log("사용법: node data/import-prices.ts [--region 인천] 파일.xlsx [--region 용인 --category 흉터] 파일.csv [--demo] [--out data/prices.json]");
     process.exit(1);
   }
 
@@ -350,8 +369,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const reviewOut = flag("--review") ?? join(root, "outputs", "price_review.csv");
 
   const all: ImportResult = { entries: [], review: [], region_only: {}, vat: {} };
-  for (const f of files) {
-    const r = importTable(readTable(f), basename(f), classify, { region: flag("--region"), month: flag("--month"), demo });
+  for (const { path: f, opts } of files) {
+    const r = importTable(readTable(f), basename(f), classify, opts);
     all.entries.push(...r.entries);
     all.review.push(...r.review);
     for (const [k, v] of Object.entries(r.region_only)) all.region_only[k] = (all.region_only[k] ?? 0) + v;

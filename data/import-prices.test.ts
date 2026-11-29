@@ -245,3 +245,38 @@ test("demo 변환: 이벤트가만 있으면 정가로도 넣고, 패키지는 �
   ]);
   assert.deepEqual(checkPrices({ updated: "2026-11-29", entries: r.entries }), []);
 });
+
+/* ── 용인형 표 (가격이 글자로, 구분 열) ── */
+
+const YI_HEAD = ["구분", "병원", "주소", "분류", "시술명", "단위", "가격(원)", "가격 표기", "최저가 여부", "비고", "병원 게시 최종 변경일", "출처 URL", "수집 날짜"];
+const yiRow = (cat: string, clinic: string, name: string, unit: string, text: string) =>
+  [cat, clinic, "주소", "", name, unit, "", text, "", "", "", "https://y.example/price", "2026-11-29"];
+
+test("가격 읽기: 최저가 표기 '최저 50,000원~'", () => {
+  assert.equal(parsePrice("최저 50,000원~"), 50000);
+  assert.equal(parsePrice("무료"), null);
+});
+
+test("용인형 표: 가격 표기 열, 출처 URL·수집 날짜 열, 이벤트 여부 열 없음 → 정가", () => {
+  const r = importTable([YI_HEAD, yiRow("흉터 치료", "A의원", "쥬베룩 볼륨", "1회", "최저 300,000원~")], "y.csv", classify, { region: "용인" });
+  assert.deepEqual(r.entries.map((e) => [e.treatment, e.price, e.price_unit, e.is_promotion, e.collected_month, e.source]), [
+    ["filler", 300000, "1회", false, "2026-11", "https://y.example/price"],
+  ]);
+});
+
+test("--category: 구분 열에 그 글자가 든 행만 쓴다", () => {
+  const rows = [YI_HEAD, yiRow("흉터 치료", "A", "부분흉터 TCA", "", "30,000원"), yiRow("기타", "A", "CO2 레이저 시술(점,검버섯)", "2mm", "최저 100원~")];
+  const all = importTable(rows, "y.csv", makeClassifier(mapping, rules, true), { region: "용인", demo: true });
+  const scar = importTable(rows, "y.csv", makeClassifier(mapping, rules, true), { region: "용인", demo: true, category: "흉터" });
+  assert.equal(all.entries.filter((e) => !e.is_promotion).length, 2);
+  assert.deepEqual(scar.entries.map((e) => [e.treatment, e.price]), [["tca_cross", 30000]]);
+});
+
+test("demo 분류: 이름만 '흉터 레이저'인 상품은 비박피성 레이저, 엄격 분류는 확인 필요", () => {
+  const d = makeClassifier(mapping, rules, true);
+  for (const raw of ["흉터레이저(일반흉터)", "여드름흉터복합레이저", "흉터 레이저", "부분흉터 멀티셀 1회"]) {
+    assert.deepEqual(d(raw), { kind: "ok", treatment: "nonablative_laser", bundle: false }, raw);
+    assert.equal(classify(raw).kind, "review", raw);
+  }
+  assert.equal(d("멀티셀+서브시전+TCA 1회").kind === "ok" && (d("멀티셀+서브시전+TCA 1회") as { treatment: string }).treatment, "subcision", "묶음은 그대로 서브시전");
+});

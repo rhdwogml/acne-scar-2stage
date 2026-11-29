@@ -36,7 +36,14 @@ node data/import-prices.ts 인천_흉터치료_수집표.xlsx --region 인천
 ```
 
 - 매번 **모든 원본 파일을 한꺼번에** 넣어 `prices.json`을 새로 만듭니다.
-- 지역 열이 없는 파일은 `--region`, 날짜 열이 없는 파일은 `--month 2026-11`로 채웁니다.
+- 지역 열이 없는 파일은 `--region`, 날짜 열이 없는 파일은 `--month 2026-11`로 채웁니다. 이 옵션들은 **뒤에 오는 파일에만** 적용되므로 파일마다 지역을 다르게 줄 수 있습니다.
+- 흉터와 무관한 시술이 섞인 파일은 `--category 흉터`로 "구분" 열에 "흉터"가 든 행만 씁니다.
+
+지금 `prices.json`을 만든 명령 (인천 + 용인, 시연용):
+
+```powershell
+node data/import-prices.ts --demo --region 인천 인천_흉터치료_수집표_유효행.xlsx --region 용인 --category 흉터 yongin_derm_prices.csv
+```
 - 끝나면 시술별로 평균가가 나오는지(병원 3곳 이상) 표로 보여 줍니다. 엔진과 같은 규칙(`recommend/price.ts`)을 씁니다.
 
 ## 시연용 변환 (`--demo`)

@@ -19,7 +19,11 @@
     "포토나",
     "액션II",
     "액션2",
-    "라비앙"
+    "라비앙",
+    "흉터레이저",
+    "흉터 레이저",
+    "흉터복합레이저",
+    "부분흉터 멀티셀"
   ],
   "_demo_guess": "--demo 때만 씁니다. ambiguous 이름을 확인 없이 이 시술로 칩니다 (시연용 대략값).",
   "demo_guess": {
@@ -38,7 +42,11 @@
     "가스 서브시전": "subcision",
     "트리필": "subcision",
     "큐어젯": "subcision",
-    "마이크로플라즈마": "rf"
+    "마이크로플라즈마": "rf",
+    "흉터레이저": "nonablative_laser",
+    "흉터 레이저": "nonablative_laser",
+    "흉터복합레이저": "nonablative_laser",
+    "부분흉터 멀티셀": "nonablative_laser"
   },
   "_extra_aliases": "treatments.json 별칭에 더해 변환할 때만 쓰는 별칭. 긴 이름이 먼저 맞습니다 (예: CO2프락셀은 프락셀보다 길어서 레이저 리서페이싱으로 분류).",
   "extra_aliases": {
@@ -53,7 +61,8 @@
       "마이크로니들 RF"
     ],
     "tca_cross": [
-      "도트필"
+      "도트필",
+      "흉터 TCA"
     ],
     "steroid_injection": [
       "트리암시놀론"

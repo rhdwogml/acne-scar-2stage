@@ -4213,6 +4213,83 @@
       "is_promotion": false,
       "collected_month": "2026-09",
       "source": "https://guwol.doctorpetit.com/bbs/board.php?bo_table=event&wr_id=7"
+    },
+    {
+      "region": "용인",
+      "clinic": "톤즈의원 용인점",
+      "treatment_raw": "흉터레이저(일반흉터)",
+      "treatment": "nonablative_laser",
+      "price": 50000,
+      "price_unit": "1회",
+      "is_promotion": false,
+      "collected_month": "2026-11",
+      "source": "https://www.tonesclinic.com/yongin/nonPaid"
+    },
+    {
+      "region": "용인",
+      "clinic": "톤즈의원 용인점",
+      "treatment_raw": "여드름흉터복합레이저",
+      "treatment": "nonablative_laser",
+      "price": 200000,
+      "price_unit": "1회",
+      "is_promotion": false,
+      "collected_month": "2026-11",
+      "source": "https://www.tonesclinic.com/yongin/nonPaid"
+    },
+    {
+      "region": "용인",
+      "clinic": "톤즈의원 용인점",
+      "treatment_raw": "쥬베룩 볼륨",
+      "treatment": "filler",
+      "price": 300000,
+      "price_unit": "1회",
+      "is_promotion": false,
+      "collected_month": "2026-11",
+      "source": "https://www.tonesclinic.com/yongin/nonPaid"
+    },
+    {
+      "region": "용인",
+      "clinic": "리멤버피부과의원 용인점",
+      "treatment_raw": "멀티셀+서브시전+TCA 1회",
+      "treatment": "subcision",
+      "price": 350000,
+      "price_unit": "1회",
+      "is_promotion": false,
+      "collected_month": "2026-11",
+      "source": "https://rememberyi.com/bbs/board.php?bo_table=open_price"
+    },
+    {
+      "region": "용인",
+      "clinic": "리멤버피부과의원 용인점",
+      "treatment_raw": "부분흉터 TCA",
+      "treatment": "tca_cross",
+      "price": 30000,
+      "price_unit": "1회",
+      "is_promotion": false,
+      "collected_month": "2026-11",
+      "source": "https://rememberyi.com/bbs/board.php?bo_table=open_price"
+    },
+    {
+      "region": "용인",
+      "clinic": "리멤버피부과의원 용인점",
+      "treatment_raw": "부분흉터 멀티셀 1회",
+      "treatment": "nonablative_laser",
+      "price": 100000,
+      "price_unit": "1회",
+      "is_promotion": false,
+      "collected_month": "2026-11",
+      "source": "https://rememberyi.com/bbs/board.php?bo_table=open_price"
+    },
+    {
+      "region": "용인",
+      "clinic": "아름다운피부과의원",
+      "treatment_raw": "흉터 레이저",
+      "treatment": "nonablative_laser",
+      "price": 300000,
+      "price_unit": "1회",
+      "is_promotion": false,
+      "collected_month": "2026-11",
+      "source": "http://www.beautifulskin.kr/tpl/pay_info.html"
     }
   ]
 }
