@@ -1,0 +1,11 @@
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(self), microphone=(), geolocation=()
+
+/models/*
+  Cache-Control: public, max-age=0, must-revalidate
+  Access-Control-Allow-Origin: https://localhost
+  Cross-Origin-Resource-Policy: cross-origin

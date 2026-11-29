@@ -1,0 +1,91 @@
+{
+  "source": {
+    "repository": "https://github.com/rhdwogml/acne-scar-2stage",
+    "branch": "model/onnx-export",
+    "commit": "34d9fa0fff4c062e8b35a87a78449628bc3fb32a",
+    "weights": {
+      "yolo11n_scar.pt": "1c57a5159b6fb6ed70920803a018b2fd34aab3b66ca488d777c8a24a649df3c2",
+      "vit_cbam_scar.pt": "d70bafd576270cefe07635b20263587f7b65a6c15b907f317614738ce2961dad"
+    },
+    "metadata_file": "models/meta.json",
+    "metadata_sha256": "ef8efc8f99b442d5a3a4bd7a65089eb233284105a84a2a6d9b29dabdc4734653"
+  },
+  "stage2_model": "vit_cbam",
+  "detector": {
+    "size": 11147780,
+    "sha256": "65a34d8a7ae90884f705d2ef5aa25ea152eaab5082f49120c2852b8cf990bf66",
+    "chunks": [
+      {
+        "url": "/models/yolo11n_scar-65a34d8a7ae9-000.bin",
+        "size": 11147780,
+        "sha256": "65a34d8a7ae90884f705d2ef5aa25ea152eaab5082f49120c2852b8cf990bf66"
+      }
+    ],
+    "source_file": "models/yolo11n_scar.onnx",
+    "precision": "fp32",
+    "input_name": "images",
+    "output_name": "output0",
+    "classes": [
+      "Boxcar",
+      "Ice pick",
+      "Rolling",
+      "Hypertrophic/Keloid",
+      "Normal"
+    ],
+    "imgsz": 640,
+    "stride": 32,
+    "iou": 0.7,
+    "max_det": 300
+  },
+  "classifier": {
+    "size": 89542886,
+    "sha256": "1cb138f8af694a12cb89ace6dbc5fd4e12053681163447a4f99641d7ba051fe7",
+    "chunks": [
+      {
+        "url": "/models/vit_cbam_scar.int8-1cb138f8af69-000.bin",
+        "size": 25165824,
+        "sha256": "d6de45383178c5b65500a144c2ea9aca8d64a53c04e59ed283debf089615f3cb"
+      },
+      {
+        "url": "/models/vit_cbam_scar.int8-1cb138f8af69-001.bin",
+        "size": 25165824,
+        "sha256": "0d007f8ca6ef876222342e86b23117c9d756f2c791781331134568dff504b9f4"
+      },
+      {
+        "url": "/models/vit_cbam_scar.int8-1cb138f8af69-002.bin",
+        "size": 25165824,
+        "sha256": "c6669b7323a30b95dd663d1a3d1367c7893960abc82168bd7e0d51462825940b"
+      },
+      {
+        "url": "/models/vit_cbam_scar.int8-1cb138f8af69-003.bin",
+        "size": 14045414,
+        "sha256": "614753ea681c3048ed41e45dbf80421ef0436faeab89900c38dbd7e32ddc105c"
+      }
+    ],
+    "source_file": "models/vit_cbam_scar.int8.onnx",
+    "precision": "int8",
+    "input_name": "input",
+    "output_name": "logits",
+    "dynamic_batch": true,
+    "classes": [
+      "Boxcar",
+      "Hypertrophic/Keloid",
+      "Normal",
+      "Rolling",
+      "Ice pick"
+    ],
+    "input_size": 224,
+    "resize": "stretch",
+    "output": "logits",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  }
+}

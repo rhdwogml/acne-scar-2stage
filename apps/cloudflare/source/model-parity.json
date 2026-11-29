@@ -1,0 +1,228 @@
+{
+  "source": {
+    "repository": "https://github.com/rhdwogml/acne-scar-2stage",
+    "branch": "model/onnx-export",
+    "commit": "34d9fa0fff4c062e8b35a87a78449628bc3fb32a",
+    "weights": {
+      "yolo11n_scar.pt": "1c57a5159b6fb6ed70920803a018b2fd34aab3b66ca488d777c8a24a649df3c2",
+      "vit_cbam_scar.pt": "d70bafd576270cefe07635b20263587f7b65a6c15b907f317614738ce2961dad"
+    },
+    "metadata_file": "models/meta.json",
+    "metadata_sha256": "ef8efc8f99b442d5a3a4bd7a65089eb233284105a84a2a6d9b29dabdc4734653"
+  },
+  "stage2_model": "vit_cbam",
+  "selected_precision": "int8",
+  "models": {
+    "detector": {
+      "source_file": "models/yolo11n_scar.onnx",
+      "precision": "fp32",
+      "size": 11147780,
+      "sha256": "65a34d8a7ae90884f705d2ef5aa25ea152eaab5082f49120c2852b8cf990bf66",
+      "input_name": "images",
+      "output_name": "output0"
+    },
+    "classifier": {
+      "source_file": "models/vit_cbam_scar.int8.onnx",
+      "precision": "int8",
+      "size": 89542886,
+      "sha256": "1cb138f8af694a12cb89ace6dbc5fd4e12053681163447a4f99641d7ba051fe7",
+      "input_name": "input",
+      "output_name": "logits"
+    }
+  },
+  "upstream_validation": {
+    "source_file": "source/export/verify_result.json",
+    "n_images": 364,
+    "argmax_changes_vs_pytorch": 3,
+    "max_probability_difference_vs_pytorch": 0.060651,
+    "mean_probability_difference_vs_pytorch": 0.002851,
+    "pytorch_macro_f1": 0.6314,
+    "int8_macro_f1": 0.633
+  },
+  "local_crop_comparison": {
+    "source_commit": "34d9fa0fff4c062e8b35a87a78449628bc3fb32a",
+    "classifier": {
+      "input": "input",
+      "input_shape": [
+        "batch",
+        3,
+        224,
+        224
+      ],
+      "output": "logits",
+      "output_shape": [
+        "batch",
+        5
+      ]
+    },
+    "detector": {
+      "input": "images",
+      "input_shape": [
+        "batch",
+        3,
+        "height",
+        "width"
+      ],
+      "output": "output0",
+      "output_shape": [
+        "batch",
+        9,
+        "anchors"
+      ]
+    },
+    "n_reference_crops": 23,
+    "batch_1": {
+      "max_probability_error": 0.062381744384765625,
+      "mean_probability_error": 0.0030833969358354807,
+      "top1_changes": 0,
+      "threshold_crossings": 0,
+      "ambiguity_crossings": 0
+    },
+    "batch_8": {
+      "max_probability_error": 0.01913202553987503,
+      "mean_probability_error": 0.002448658226057887,
+      "top1_changes": 0,
+      "threshold_crossings": 0,
+      "ambiguity_crossings": 0
+    },
+    "Teenager-with-acne.png": {
+      "previous_fp32_raw_box_max_difference": 0.0,
+      "previous_fp32_raw_score_max_difference": 0.0
+    },
+    "0603_Acne_Vulgaris.png": {
+      "previous_fp32_raw_box_max_difference": 0.0,
+      "previous_fp32_raw_score_max_difference": 0.0
+    }
+  },
+  "current_pipeline_reference": {
+    "batch": 1,
+    "n_images": 2,
+    "n_lesions": 23,
+    "images": [
+      {
+        "image": "Teenager-with-acne.png",
+        "reference": "Teenager-with-acne-official-int8-batch1.json",
+        "summary": {
+          "n_lesions": 20,
+          "counts": {
+            "Boxcar": 19,
+            "Ice pick": 1
+          },
+          "n_atrophic": 20,
+          "mean_atrophic_prob": 0.9956
+        },
+        "pytorch_n_lesions": 20,
+        "box_matches": 20,
+        "top1_matches": 20,
+        "max_probability_difference_vs_pytorch": 0.011099999999999999
+      },
+      {
+        "image": "0603_Acne_Vulgaris.png",
+        "reference": "0603_Acne_Vulgaris-official-int8-batch1.json",
+        "summary": {
+          "n_lesions": 3,
+          "counts": {
+            "Boxcar": 2,
+            "Hypertrophic/Keloid": 1
+          },
+          "n_atrophic": 2,
+          "mean_atrophic_prob": 0.9485
+        },
+        "pytorch_n_lesions": 3,
+        "box_matches": 3,
+        "top1_matches": 3,
+        "max_probability_difference_vs_pytorch": 0.06230000000000002
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "image": "Teenager-with-acne.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Teenager-with-acne.jpg",
+      "author": "Diariodaj",
+      "license": "Public domain",
+      "adaptation": "Lossless PNG re-encoding for decoder-independent tests"
+    },
+    {
+      "image": "0603_Acne_Vulgaris.png",
+      "source": "https://commons.wikimedia.org/wiki/File:0603_Acne_Vulgaris.jpg",
+      "author": "Dr.Gandikota Raghurama Rao",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "adaptation": "Lossless PNG re-encoding for decoder-independent tests"
+    }
+  ],
+  "previous_fp32_conversion": {
+    "max_probability_error": 1.0132789611816406E-06,
+    "top1_agreement": 1.0
+  },
+  "validation_scope": "Conversion and runtime compatibility checks. The local23crop comparisons use detected regions from two public images, with no independent clinician labels.",
+  "browser_validation": {
+    "local_three_lesions": {
+      "sourceCommit": "34d9fa0fff4c062e8b35a87a78449628bc3fb32a",
+      "classifierPrecision": "int8",
+      "exifOrientationVerified": true,
+      "target": "http://127.0.0.1:5173/",
+      "count": 3,
+      "maxProbabilityDelta": 0.0010000000000000009,
+      "maxBoxPixelDelta": 0,
+      "timing": {
+        "model_download": 1407.6499999761581,
+        "model_load": 736.8999999761581,
+        "detect": 156.71000003814697,
+        "classify": 860.0949999690056,
+        "total": 3209.814999997616
+      },
+      "errors": [],
+      "modelRequests": [
+        "http://127.0.0.1:5173/models/manifest.json",
+        "http://127.0.0.1:5173/models/manifest.json",
+        "http://127.0.0.1:5173/models/yolo11n_scar-65a34d8a7ae9-000.bin",
+        "http://127.0.0.1:5173/models/vit_cbam_scar.int8-1cb138f8af69-000.bin",
+        "http://127.0.0.1:5173/models/vit_cbam_scar.int8-1cb138f8af69-001.bin",
+        "http://127.0.0.1:5173/models/vit_cbam_scar.int8-1cb138f8af69-002.bin",
+        "http://127.0.0.1:5173/models/vit_cbam_scar.int8-1cb138f8af69-003.bin"
+      ]
+    },
+    "cloudflare_three_lesions": {
+      "sourceCommit": "34d9fa0fff4c062e8b35a87a78449628bc3fb32a",
+      "classifierPrecision": "int8",
+      "exifOrientationVerified": true,
+      "target": "https://painkiller-scar-guide.pogoo.workers.dev/",
+      "count": 3,
+      "maxProbabilityDelta": 0.0010000000000000009,
+      "maxBoxPixelDelta": 0,
+      "timing": {
+        "model_download": 22401.855000019073,
+        "model_load": 1144.925000011921,
+        "detect": 161.375,
+        "classify": 764.3999999761581,
+        "total": 24662.089999973774
+      },
+      "errors": [],
+      "modelRequests": [
+        "https://painkiller-scar-guide.pogoo.workers.dev/models/manifest.json",
+        "https://painkiller-scar-guide.pogoo.workers.dev/models/manifest.json",
+        "https://painkiller-scar-guide.pogoo.workers.dev/models/yolo11n_scar-65a34d8a7ae9-000.bin",
+        "https://painkiller-scar-guide.pogoo.workers.dev/models/vit_cbam_scar.int8-1cb138f8af69-000.bin",
+        "https://painkiller-scar-guide.pogoo.workers.dev/models/vit_cbam_scar.int8-1cb138f8af69-001.bin",
+        "https://painkiller-scar-guide.pogoo.workers.dev/models/vit_cbam_scar.int8-1cb138f8af69-002.bin",
+        "https://painkiller-scar-guide.pogoo.workers.dev/models/vit_cbam_scar.int8-1cb138f8af69-003.bin"
+      ]
+    },
+    "local_twenty_lesions": {
+      "lesions": 20,
+      "max_probability_error": 0.0017000000000000348,
+      "threshold_crossings": 0,
+      "ambiguity_crossings": 0,
+      "recommendation_decisions": "identical",
+      "timing_ms": {
+        "model_download": 1426.785000026226,
+        "model_load": 774.6850000023842,
+        "detect": 276.5050000548363,
+        "classify": 5163.15499997139,
+        "total": 7704.125
+      }
+    }
+  }
+}

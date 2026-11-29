@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-android/
+.wrangler/
+public/runtime/
+.env*
+.dev.vars*
+!.dev.vars.example
+*.log
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+*.jks
+*.keystore
+validation/

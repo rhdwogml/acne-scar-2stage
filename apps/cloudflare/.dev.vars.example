@@ -1,0 +1,3 @@
+# Add a Google AI Studio API key locally, then store it with wrangler secret put GEMINI_API_KEY for deployment.
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-3.5-flash-lite

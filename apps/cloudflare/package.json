@@ -1,0 +1,34 @@
+{
+  "name": "acne-scar-2stage-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "predev": "npm run build",
+    "dev": "node scripts/dev.mjs",
+    "dev:worker": "npm run build && wrangler dev --ip 127.0.0.1 --port 8787",
+    "dev:frontend": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "prebuild": "node scripts/copy-runtime.mjs",
+    "build": "tsc --noEmit && vite build",
+    "preview": "wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "android:prepare": "node scripts/prepare-android.mjs",
+    "android:sync": "npm run android:prepare && cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3",
+    "onnxruntime-web": "1.31.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3",
+    "vite": "8.4.0",
+    "wrangler": "4.169.0"
+  }
+}

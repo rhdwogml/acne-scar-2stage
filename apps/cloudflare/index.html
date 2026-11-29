@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="사진 분석과 문헌·지역 가격을 통한 여드름 흉터 상담 준비" />
+    <title>패인킬러 · 여드름 흉터 분석</title>
+  </head>
+  <body>
+    <main>
+      <h1>패인킬러 · 여드름 흉터 분석</h1>
+      <ol id="step-list" aria-label="이용 순서">
+        <li data-step-label="1" aria-current="step">이용 동의</li>
+        <li data-step-label="2">사진 입력</li>
+        <li data-step-label="3">분석 결과</li>
+        <li data-step-label="4">시술 참고 정보</li>
+        <li data-step-label="5">지역 가격</li>
+      </ol>
+      <p id="step-status" role="status">1 / 5 · 이용 동의</p>
+
+      <section data-step="1" aria-labelledby="consent-title">
+        <h2 id="consent-title" tabindex="-1">이용 동의</h2>
+        <p>여드름 흉터 사진을 분석하고, 유형별 시술 문헌과 지역별 공개 가격을 확인하는 상담 준비용 서비스입니다.</p>
+        <p>사진은 사용자 기기에서 처리하며 서버로 전송하지 않습니다. 사진과 분석 결과는 페이지를 닫거나 초기화하면 삭제됩니다. 모델 파일은 기기에 캐시합니다.</p>
+        <p>쉬운 설명을 요청할 때는 분류된 유형·확률과 선택 지역을 서버에 전달합니다. 서버가 시술·가격 자료를 조회하며, Gemini 사용 시 이 텍스트를 전달합니다. API 키는 서버에서 관리합니다.</p>
+        <p>연구·교육용 모델의 참고 결과입니다. 실제 흉터 유형과 시술 결정은 피부과 전문의와 상담하세요.</p>
+        <p><label><input id="consent" type="checkbox" /> 이미지의 기기 내 분석과 설명을 위한 분석 요약 처리에 동의합니다.</label></p>
+        <button id="begin" type="button" disabled>동의하고 시작</button>
+      </section>
+
+      <section data-step="2" hidden aria-labelledby="photo-title">
+        <h2 id="photo-title" tabindex="-1">사진 입력</h2>
+        <aside aria-labelledby="guide-title">
+          <h3 id="guide-title">촬영 가이드</h3>
+          <ul>
+            <li>밝고 고른 조명에서 흉터 부위에 초점을 맞추세요.</li>
+            <li>피부 질감과 흉터 경계가 보이는 거리에서 촬영하세요.</li>
+            <li>뷰티 필터·피부 보정 기능을 끄고 가림 없는 사진을 사용하세요.</li>
+            <li>흐리거나 어두운 사진은 검출 결과에 영향을 줄 수 있습니다.</li>
+          </ul>
+        </aside>
+        <form id="analyze-form">
+          <fieldset id="inputs">
+            <legend>흉터가 보이는 사진 한 장</legend>
+            <p><label>사진 <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" disabled /></label> <small>JPG·PNG·WebP, 20MiB 이하</small></p>
+            <p><button id="camera-button" type="button" disabled>카메라 촬영</button><input id="camera" type="file" accept="image/*" capture="environment" hidden /></p>
+            <details>
+              <summary>검출 설정</summary>
+              <p><label>검출 임계값 <input id="confidence" type="number" min="0.05" max="0.95" step="0.05" value="0.25" required /></label></p>
+              <p>기본값은 0.25입니다. 낮추면 검출 후보와 오탐이 늘어날 수 있습니다.</p>
+            </details>
+            <p><button id="start" type="submit" disabled>분석하기</button></p>
+          </fieldset>
+        </form>
+        <p id="model-info">모델 정보 확인 중…</p>
+        <p id="file-info"></p>
+        <p><button id="back-consent" type="button">이용 동의로</button></p>
+      </section>
+
+      <div id="analysis-controls" hidden>
+        <p><button id="cancel" type="button" disabled>분석 취소</button> <button id="reset" type="button">사진과 결과 지우기</button></p>
+      </div>
+      <p id="progress" role="status" aria-live="polite"></p>
+      <progress id="download-progress" hidden></progress>
+      <p id="error" role="alert"></p>
+
+      <section id="preview-section" hidden aria-label="사진과 흉터 위치">
+        <h2>사진과 흉터 위치</h2>
+        <canvas id="preview" style="max-width: 100%; height: auto; border: 1px solid;" aria-label="흉터 후보 위치가 표시되는 사진"></canvas>
+      </section>
+
+      <section data-step="3" id="results" hidden aria-labelledby="results-title">
+        <h2 id="results-title" tabindex="-1">분석 결과</h2>
+        <p id="summary"></p>
+        <p id="timing"></p>
+        <div style="overflow-x: auto;"><table border="1"><caption>유형별 개수와 평균 확률</caption><thead><tr><th scope="col">유형</th><th scope="col">개수</th><th scope="col">평균 확률</th></tr></thead><tbody id="type-stats"></tbody></table></div>
+        <p><label>영역 선택 <select id="lesion-select"></select></label></p>
+        <div id="lesion-detail"></div>
+        <p id="analysis-notice"></p>
+        <p><button id="view-recommendations" type="button">시술 추천 보기</button> <button id="choose-another" type="button">다른 사진 선택</button></p>
+        <p><button id="download-json" type="button">분석 JSON 저장</button></p>
+        <p>검출이 없어도 흉터가 없다고 판단할 수 없습니다. Normal을 포함한 유형 구분과 확률에는 오류가 있을 수 있습니다.</p>
+      </section>
+
+      <div id="region-controls" hidden>
+        <p><label>지역 <select id="region"></select></label></p>
+      </div>
+
+      <section data-step="4" id="recommendations" hidden aria-labelledby="recommendations-title">
+        <h2 id="recommendations-title" tabindex="-1">시술 참고 정보</h2>
+        <p>모델 출력에 원본 추천 규칙을 적용한 상담 후보입니다. 실제 시술은 전문의와 상의하세요.</p>
+        <div id="treatments"></div>
+        <section aria-labelledby="explanation-title">
+          <h3 id="explanation-title">쉬운 설명</h3>
+          <button id="explain-button" type="button">쉬운 설명 보기</button>
+          <p id="explanation-source" role="status"></p>
+          <p id="explanation" aria-live="polite"></p>
+          <p>설명에 포함된 가격은 저장소의 시연용 자료를 기준으로 합니다.</p>
+        </section>
+        <details><summary>추천 기준</summary><p>원본 저장소의 평균 확률 40%, Boxcar와 Ice pick 확률 차이 15%p 기준을 사용합니다. 모호한 영역은 두 유형의 합산 확률을 기준으로 별도 묶음에 표시합니다. 이 값은 기획서의 초기값이며 정답 데이터셋을 통한 최종값 확정은 별도 검증이 필요합니다.</p></details>
+        <p><button id="view-prices" type="button">지역 평균가 보기</button> <button id="back-results" type="button">분석 결과로</button></p>
+      </section>
+
+      <section data-step="5" id="prices" hidden aria-labelledby="prices-title">
+        <h2 id="prices-title" tabindex="-1">지역 가격</h2>
+        <p id="price-notice"></p>
+        <div id="price-treatments"></div>
+        <details id="price-info">
+          <summary>평균 시술 정보</summary>
+          <p>같은 지역·시술의 가장 최근 수집 월 자료를 사용합니다. 저장소에서 1회 정가로 분류한 값을 병원별로 집계하고, 병원 세 곳 이상부터 평균을 표시합니다. 행사 가격과 묶음·용량 단위 상품은 정가 평균에 섞지 않습니다.</p>
+          <p>정가 병원이 한두 곳이면 가격 범위와 표본 부족을, 자료가 없으면 미수집 상태를 표시합니다. 행사 최저가는 정가 평균과 따로 표시합니다. 가격 원문에서 표기명·금액·단위·행사 여부·기준 월·출처를 확인할 수 있습니다.</p>
+          <p>현재는 원본 저장소의 시연용 변환 자료입니다. 시술 분류 추정·패키지 환산·행사 가격의 정가 대입이 포함되어 실제 시장 평균으로 해석할 수 없습니다. 가격 갱신은 JSON 자료를 교체한 뒤 다시 배포하는 방식입니다.</p>
+          <p id="price-updated"></p>
+        </details>
+        <p><button id="back-recommendations" type="button">시술 정보로</button> <button id="prices-new-photo" type="button">새 사진 분석</button></p>
+      </section>
+
+      <section id="references" hidden aria-labelledby="references-title">
+        <h2 id="references-title">근거 문헌</h2>
+        <ul id="reference-list"></ul>
+      </section>
+      <p id="medical-disclaimer">이 결과는 AI 모델의 참고용 분석이며 의료 진단이 아닙니다. 정확한 진단과 시술 결정은 피부과 전문의와 상담하세요.</p>
+    </main>
+    <script type="module" src="/web/main.ts"></script>
+  </body>
+</html>

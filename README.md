@@ -2,6 +2,18 @@
 
 얼굴 사진에서 여드름 흉터를 찾아 유형별 확률을 내는 2단계 추론 파이프라인입니다.
 
+## Cloudflare 웹 앱
+
+기획서의 5단계 흐름과 기기 내 분석, 유형별 시술·기존 지역 가격, Gemini 설명, Android 패키징 준비는 [`apps/cloudflare/`](apps/cloudflare/README.md)에 있습니다. [배포 서비스](https://painkiller-scar-guide.pogoo.workers.dev/)에서 확인할 수 있습니다. 원본 모델·계약·추천 코드는 그대로 보존했습니다.
+
+```powershell
+cd apps/cloudflare
+npm.cmd ci
+npm.cmd run dev
+```
+
+Node.js 22 이상이 필요하며 개발 주소는 `http://127.0.0.1:5173`입니다. 웹 배포는 해당 폴더에서 `npm.cmd run deploy`, 추후 Android 동기화는 `npm.cmd run android:sync`를 사용합니다. Gemini 키는 Cloudflare의 `GEMINI_API_KEY` 비밀값으로 관리합니다. 설치·배포·검증의 상세 내용은 [앱 문서](apps/cloudflare/README.md)를 참고하세요.
+
 ```
 사진 ──▶ 1단계 YOLO11n (병변 위치 탐지) ──▶ 상자 크롭 ──▶ 2단계 분류 모델 (유형별 확률)
 ```

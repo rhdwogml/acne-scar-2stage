@@ -1,0 +1,82 @@
+{
+  "image_size": [
+    1024,
+    768
+  ],
+  "conf_threshold": 0.25,
+  "stage2_model": "vit_cbam",
+  "lesions": [
+    {
+      "box": [
+        213,
+        451,
+        232,
+        467
+      ],
+      "det_conf": 0.4434,
+      "det_class": "Rolling",
+      "class": "Rolling",
+      "class_ko": "롤링",
+      "prob": 0.35,
+      "probs": {
+        "Boxcar": 0.31,
+        "Ice pick": 0.24,
+        "Rolling": 0.35,
+        "Hypertrophic/Keloid": 0.0652,
+        "Normal": 0.0348
+      },
+      "atrophic_prob": 0.9
+    },
+    {
+      "box": [
+        154,
+        549,
+        171,
+        567
+      ],
+      "det_conf": 0.583,
+      "det_class": "Boxcar",
+      "class": "Boxcar",
+      "class_ko": "박스카",
+      "prob": 0.37,
+      "probs": {
+        "Boxcar": 0.37,
+        "Ice pick": 0.1,
+        "Rolling": 0.33,
+        "Hypertrophic/Keloid": 0.1,
+        "Normal": 0.1
+      },
+      "atrophic_prob": 0.8
+    },
+    {
+      "box": [
+        385,
+        152,
+        419,
+        186
+      ],
+      "det_conf": 0.7573,
+      "det_class": "Rolling",
+      "class": "Rolling",
+      "class_ko": "롤링",
+      "prob": 0.34,
+      "probs": {
+        "Boxcar": 0.3,
+        "Ice pick": 0.16,
+        "Rolling": 0.34,
+        "Hypertrophic/Keloid": 0.1,
+        "Normal": 0.1
+      },
+      "atrophic_prob": 0.8
+    }
+  ],
+  "summary": {
+    "n_lesions": 3,
+    "counts": {
+      "Rolling": 2,
+      "Boxcar": 1
+    },
+    "n_atrophic": 3,
+    "mean_atrophic_prob": 0.8333
+  }
+}
