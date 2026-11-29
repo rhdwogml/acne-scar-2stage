@@ -1,0 +1,290 @@
+/* Shared interaction layout; each theme defines its own visual hierarchy. */
+:root{--text-xs:.8125rem;--radius:12px;--radius-sm:4px;--ground:#fff;--display-font:var(--font);--landing-width:1440px;--gutter:clamp(24px,5vw,80px);--section-gap:96px;--hero-title:clamp(2.25rem,4.4vw,4rem)}
+h1,h2,h3{font-family:var(--display-font)}
+.site-header{position:relative;z-index:5}
+.header-inner{max-width:var(--landing-width);padding:24px var(--gutter);min-height:96px;gap:32px}
+.brand{border:0;background:transparent;padding:0;text-align:left;font-family:var(--font)}
+.brand-monogram{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:50%;background:var(--accent);color:#fff;font-family:Georgia,serif;font-size:36px;line-height:1;letter-spacing:-.03em;padding-bottom:8px}
+.brand-caption{font-size:12px;letter-spacing:.02em}
+.header-links{display:flex;gap:32px;margin-left:auto}
+.header-links button,.header-start{border:0;background:none;min-height:44px;padding:8px 0;color:var(--ink);font-size:14px;font-weight:550;letter-spacing:.02em;white-space:nowrap}
+.header-start{border-bottom:1px solid var(--accent);color:var(--accent)}
+.header-actions{gap:24px}
+.landing{max-width:var(--landing-width);margin:auto}
+.landing h1{font-size:var(--hero-title);line-height:1.35;font-weight:550;letter-spacing:0}
+.landing h2{font-size:clamp(1.75rem,2.5vw,2.5rem);line-height:1.4}
+.landing h3{font-size:20px}
+.landing-description{font-size:18px;line-height:1.8;color:var(--muted);margin-top:24px;max-width:50ch}
+.hero-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:32px}
+.hero-note{font-size:14px;color:var(--muted);margin-top:16px}
+.landing figure{margin:0;min-width:0}
+.landing figure img,.clinic-story img{display:block;width:100%;height:auto}
+.landing figcaption{font-size:12px;line-height:1.7;color:var(--muted)}
+.landing-section{padding:var(--section-gap) var(--gutter);scroll-margin-top:24px}
+.section-label>.small-caps{display:block;margin-bottom:24px;color:var(--accent)}
+.promise-strip{margin:0 var(--gutter);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 0}
+.promise-strip p{display:grid;gap:4px;padding:0 32px;border-right:1px solid var(--line)}
+.promise-strip p:first-child{padding-left:0}
+.promise-strip p:last-child{border-right:0;padding-right:0}
+.promise-strip strong{color:var(--ink);font-size:16px;font-weight:550}
+.promise-strip span{font-size:14px;color:var(--muted)}
+.process-section{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:64px}
+.process-list{display:grid;gap:0}
+.process-list article{padding:24px 0;border-top:1px solid var(--line)}
+.process-list article:last-child{padding-bottom:0}
+.process-list h3{margin:8px 0;color:var(--ink)}
+.process-list p{font-size:16px;max-width:55ch;color:var(--muted)}
+.process-label{font-size:13px;color:var(--accent);font-weight:550;letter-spacing:.02em}
+.faq-section{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:64px}
+.faq-list{border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line);padding:8px 0}
+.faq-list summary{font-size:18px;padding:16px 0;line-height:1.6}
+.faq-list details p{padding:0 0 24px;font-size:16px;color:var(--muted);max-width:65ch}
+.landing-footer{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:48px var(--gutter);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.landing-footer strong{color:var(--ink);font-size:20px;display:block;margin-bottom:8px}
+.landing-footer .small-caps{color:var(--accent)}
+.app-topline{display:flex;justify-content:space-between;gap:24px;align-items:center;padding-bottom:24px}
+.app-topline .text-button{padding-left:0}
+.app-layout,.app-stage{min-width:0}
+.main-container{max-width:var(--landing-width);padding:24px var(--gutter) 0}
+.main-container h1{font-size:clamp(2rem,3.4vw,3rem);line-height:1.4}
+.welcome{align-items:start;padding-block:16px 48px}
+.welcome-intro{padding-block:40px}
+.consent-panel{box-shadow:none;border-radius:var(--radius);background:var(--paper)}
+.consent-fact p{font-size:15px}
+.consent-facts{gap:24px}
+.consent-check{font-size:15px}
+.section-heading>p:last-child{max-width:65ch}
+.app-stage>.feedback{scroll-margin-top:24px}
+.workspace[data-has-photo="true"][data-view="3"]{align-items:start}
+.preview-panel{position:sticky;top:24px}
+.preview-panel canvas{cursor:crosshair}
+.price-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.price-toolbar label{display:grid;gap:8px;font-size:14px;max-width:400px;flex:1}
+.price-toolbar input{display:block;width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--line-dark);border-radius:var(--radius-sm);font:inherit;background:var(--paper);color:var(--ink)}
+.price-toolbar p{font-size:14px;color:var(--muted);padding-bottom:12px}
+#price-empty{margin-bottom:24px}
+.processing-spec{margin:32px 0;max-width:400px}
+.processing-spec>div{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:16px 0;font-size:15px}
+.processing-spec dt{color:var(--muted)}
+.processing-spec dd{margin:0;color:var(--ink);font-weight:550}
+#file-info[aria-busy="true"]:after{content:" · 새 사진을 확인하고 있어요";font-weight:600}
+[data-mode="app"] .header-links{display:none}
+[data-mode="app"] .header-actions{margin-left:auto}
+.header-links button:disabled{cursor:wait}
+@media(hover:hover){.header-links button:hover,.header-start:hover{color:var(--accent-dark);text-decoration:underline;text-underline-offset:8px}.brand:hover{color:var(--accent-dark)}}
+
+/* A — Mint Clinic: clear, welcoming and gently framed. */
+[data-theme="clinic"]{--ink:#163f36;--accent:#08705d;--accent-dark:#004d3d;--mint:#edf7f2;--mint-strong:#c8e8dc;--line:#dce8e2}
+.clinic-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:80px;padding:48px var(--gutter) 64px;background:var(--paper)}
+.clinic-hero .hero-copy{padding:24px 0}
+.clinic-hero .eyebrow{font-size:15px;margin-bottom:24px}
+.clinic-portrait{max-width:360px;justify-self:center;background:var(--mint);padding:16px 16px 0;border-radius:160px 160px 8px 8px}
+.clinic-portrait img{border-radius:144px 144px 4px 4px}
+.clinic-portrait figcaption{text-align:center;padding:16px 0;font-size:14px;color:var(--ink)}
+.clinic-portrait figcaption span{display:block;font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.01em}
+[data-theme="clinic"] .promise-strip{background:var(--mint);margin:0;padding:32px var(--gutter);border:0}
+[data-theme="clinic"] .process-section{display:block}
+[data-theme="clinic"] .section-label h2 br{display:none}
+[data-theme="clinic"] .process-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:48px}
+[data-theme="clinic"] .process-list article{border-top:2px solid var(--mint-strong);padding-top:24px}
+[data-theme="clinic"] .process-list h3{font-size:20px;margin-block:16px}
+.clinic-story{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--mint);margin:0 var(--gutter);gap:48px}
+.clinic-story>div:first-child{min-width:0}
+.story-copy{padding:40px 32px 40px 0}
+.story-copy h2{margin:16px 0 24px}
+.story-copy p{max-width:48ch;color:var(--muted);font-size:16px}
+.story-copy .text-button{margin-top:16px;padding-left:0}
+[data-theme="clinic"] .journey{border-bottom:0;background:var(--mint);padding:8px;border-radius:8px;margin-bottom:40px}
+[data-theme="clinic"] #step-list [aria-current] button{background:var(--paper);color:var(--accent-dark)}
+[data-theme="clinic"] .result-overview{background:var(--mint);border:0}
+[data-theme="clinic"] .treatment-card{border:0;border-top:2px solid var(--mint-strong);background:var(--ground);border-radius:0;padding:24px 0}
+
+/* B — Editorial: quiet serif titles, considered rules and report-like content. */
+[data-theme="editorial"]{--ink:#173d35;--body:#3e504a;--muted:#66756e;--accent:#285c4e;--accent-dark:#143e31;--mint:#eef3f0;--mint-strong:#cdded4;--line:#d8e1db;--line-dark:#a5b8ac;--radius:0px;--radius-sm:0px;--display-font:"Batang","Noto Serif KR",Georgia,serif;--section-gap:112px}
+[data-theme="editorial"] .header-inner{min-height:112px}
+[data-theme="editorial"] .brand{order:2;flex:1;justify-content:center}
+[data-theme="editorial"] .brand-monogram{display:none}
+[data-theme="editorial"] .brand-name{font-family:var(--display-font);font-size:28px;text-align:center;letter-spacing:.06em;font-weight:400}
+[data-theme="editorial"] .brand-caption{font-family:var(--font);letter-spacing:.02em;font-size:11px}
+[data-theme="editorial"] .header-links{order:1;margin:0;flex:1;gap:24px}
+[data-theme="editorial"] .header-actions{order:3;flex:1;justify-content:flex-end}
+[data-theme="editorial"][data-mode="app"] .brand{justify-content:flex-start}
+[data-theme="editorial"] .button{font-weight:550;min-height:52px;padding-inline:32px}
+.editorial-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:64px;padding:64px var(--gutter) 80px;align-items:start}
+.editorial-lead>.small-caps{display:block;margin-bottom:32px}
+.editorial-lead h1{font-size:clamp(2.5rem,4.2vw,4rem);font-weight:400}
+.editorial-lead em{font-style:normal}
+.editorial-english{font-family:Georgia,serif;font-size:clamp(2rem,4.4vw,4.5rem);font-style:italic;line-height:1.08;letter-spacing:-.03em;color:var(--accent);margin-top:32px;font-weight:400}
+.editorial-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:24px;margin-top:40px}
+.editorial-bottom .landing-description{font-size:16px;margin:0}
+.editorial-portrait{padding-top:8px;max-width:360px;justify-self:end}
+.editorial-portrait figcaption{display:flex;flex-direction:column;gap:8px;padding-top:16px;font-size:11px}
+.editorial-portrait figcaption>span{font-family:Georgia,serif;font-size:16px;color:var(--ink);letter-spacing:.08em}
+.editorial-statement{background:var(--ink);color:#dce9e2;padding:80px var(--gutter);display:grid;grid-template-columns:1fr 1.6fr 1.4fr;align-items:start;gap:40px}
+.editorial-statement .small-caps{color:#c3d9cc;padding-top:12px}
+.editorial-statement h2{color:white;font-weight:400;font-size:32px;line-height:1.5}
+.editorial-statement em{color:#badacb}
+.editorial-statement p{font-size:16px;line-height:1.9;padding-top:12px}
+[data-theme="editorial"] .section-label h2{font-weight:400;line-height:1.6}
+[data-theme="editorial"] .process-list article{display:grid;grid-template-columns:128px 1fr;column-gap:32px;padding:32px 0}
+[data-theme="editorial"] .process-label{grid-row:span 2;padding-top:8px}
+[data-theme="editorial"] .process-list h3{font-size:22px;font-weight:400;margin:0 0 16px}
+[data-theme="editorial"] .process-list p{font-size:15px}
+.editorial-chapter{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:center;padding:0 var(--gutter)}
+.editorial-chapter figcaption{margin-top:16px;font-family:var(--display-font);font-size:14px}
+.editorial-chapter h2{margin-block:24px;font-weight:400;line-height:1.6;font-size:32px}
+.editorial-chapter p{font-size:16px;color:var(--muted);line-height:1.9}
+.editorial-chapter .text-button{padding-left:0;margin-top:24px;border-bottom:1px solid var(--line-dark)}
+[data-theme="editorial"] .faq-list summary{font-family:var(--display-font);font-size:18px;font-weight:400}
+[data-theme="editorial"] .journey{padding-bottom:24px;margin-bottom:48px}
+[data-theme="editorial"] #step-list button{justify-content:flex-start;border-radius:0;gap:16px}
+[data-theme="editorial"] .step-number{background:transparent;border:0;font-family:Georgia,serif;font-size:20px;color:var(--muted)}
+[data-theme="editorial"] #step-list [aria-current] button{background:transparent;border-bottom:1px solid var(--accent)}
+[data-theme="editorial"] #step-list [aria-current] .step-number{background:transparent;color:var(--accent)}
+[data-theme="editorial"] .consent-panel{padding:32px 0 0;border:0;border-top:1px solid var(--ink)}
+[data-theme="editorial"] .welcome{gap:80px}
+[data-theme="editorial"] .welcome-intro h1{font-weight:400;line-height:1.6}
+[data-theme="editorial"] .section-heading h2{font-weight:400;font-size:36px;line-height:1.5}
+[data-theme="editorial"] .workspace[data-has-photo="true"][data-view="2"],[data-theme="editorial"] .workspace[data-has-photo="true"][data-view="3"]{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px}
+[data-theme="editorial"] .preview-panel{order:-1;padding:0;border:0;border-top:1px solid var(--ink);padding-top:24px}
+[data-theme="editorial"] .canvas-frame{padding:0;border:0}
+[data-theme="editorial"] .result-overview{border:0;border-block:1px solid var(--line)}
+[data-theme="editorial"] .result-overview .od-stat:first-child{padding-left:0}
+[data-theme="editorial"] .result-overview strong{font-family:Georgia,serif;font-weight:400}
+[data-theme="editorial"] .treatment-cards{display:block}
+[data-theme="editorial"] .treatment-card{display:grid;grid-template-columns:240px 1fr;column-gap:40px;padding:32px 0;border:0;border-top:1px solid var(--line)}
+[data-theme="editorial"] .treatment-card h4{grid-row:span 2;font-family:var(--display-font);font-weight:400;font-size:24px}
+[data-theme="editorial"] .treatment-card .evidence{margin:0;padding-top:0}
+[data-theme="editorial"] .price-card{border:0;border-top:1px solid var(--ink);padding:32px 0}
+[data-theme="editorial"] .price-grid{column-gap:64px}
+[data-theme="editorial"] .price-main strong{font-family:Georgia,serif;font-weight:400}
+
+/* C — Skin Research: structured grids and a dedicated analysis workspace. */
+[data-theme="research"]{--ink:#183b43;--body:#39545b;--muted:#526e74;--accent:#08766d;--accent-dark:#03564f;--mint:#eff9f6;--mint-strong:#c4e7df;--line:#d3e3df;--line-dark:#a8c5be;--radius:0px;--radius-sm:4px;--hero-title:clamp(2.25rem,4vw,3.75rem)}
+[data-theme="research"] .site-header{background:var(--ink);border:0}
+[data-theme="research"] .site-header .brand,[data-theme="research"] .site-header button{color:#fff}
+[data-theme="research"] .site-header .brand-caption{color:#c2d9d5}
+[data-theme="research"] .brand-monogram{background:var(--mint-strong);color:var(--ink);border-radius:4px}
+[data-theme="research"] .header-start{border-color:#a3d4c7;color:#d6f6eb}
+[data-theme="research"] .site-header :focus-visible{outline-color:#c4e7df}
+.research-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:64px;padding:72px var(--gutter);align-items:center}
+.research-intro .eyebrow{margin-bottom:24px}
+.research-method{padding:24px 32px;background:var(--mint);border:1px solid var(--line)}
+.research-method>.small-caps{display:block;color:var(--accent);margin-bottom:24px}
+.method-row{display:grid;grid-template-columns:80px 1fr;gap:16px;padding:24px 0;border-top:1px solid var(--line)}
+.method-code{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--accent);padding-top:4px}
+.method-row strong{font-size:18px;color:var(--ink)}
+.method-row p{font-size:14px;color:var(--muted);margin-top:4px}
+.method-note{font-size:12px;line-height:1.7;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.research-index{background:var(--mint);padding:48px var(--gutter)}
+.index-title{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:32px}
+.index-title h2{font-size:24px;margin-top:12px}
+.index-title p{font-size:13px;color:var(--muted)}
+.research-diagrams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line-dark)}
+.research-diagrams article{min-width:0;border-right:1px solid var(--line-dark);background:var(--paper)}
+.research-diagrams article:last-child{border-right:0}
+.diagram-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px}
+.diagram-head h3{font-size:20px;letter-spacing:-.01em}
+.diagram-head span{font-size:13px;color:var(--muted)}
+.research-diagrams svg{display:block;width:100%;height:auto;color:var(--accent)}
+.index-foot{font-size:13px;color:var(--muted);margin-top:16px}
+[data-theme="research"] .promise-strip{padding-block:40px;border-top:0}
+[data-theme="research"] .main-container{max-width:1600px}
+[data-theme="research"] .app-layout{display:grid;grid-template-columns:192px minmax(0,1fr);gap:40px}
+[data-theme="research"] .journey{border-bottom:0;border-right:1px solid var(--line);padding:0 24px 0 0;margin-bottom:0;align-self:start;position:sticky;top:24px}
+[data-theme="research"] #step-list{display:flex;flex-direction:column;gap:12px}
+[data-theme="research"] #step-list button{justify-content:flex-start;border-radius:0;padding:16px 8px;font-size:14px;gap:12px}
+[data-theme="research"] .step-number{border:0;border-radius:0;width:24px;height:24px;font-size:12px}
+[data-theme="research"] .welcome{display:block;padding-top:0}
+[data-theme="research"] .welcome-intro{padding:0 0 32px;display:grid;grid-template-columns:1fr 1fr;gap:16px 32px}
+[data-theme="research"] .welcome-intro>.eyebrow{grid-column:1/-1;margin:0}
+[data-theme="research"] .welcome-intro h1{font-size:32px}
+[data-theme="research"] .processing-spec{margin:0}
+[data-theme="research"] .consent-panel{padding:32px;border:1px solid var(--line);background:var(--mint)}
+[data-theme="research"] .consent-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+[data-theme="research"] .consent-fact{display:block}
+[data-theme="research"] .fact-index{display:none}
+[data-theme="research"] .consent-fact h3{font-size:16px;margin-bottom:8px}
+[data-theme="research"] .consent-fact p{font-size:14px}
+[data-theme="research"] .consent-check{background:var(--paper)}
+[data-theme="research"] .consent-panel #begin{max-width:320px;margin-left:auto}
+[data-theme="research"] .panel-footnote{text-align:right}
+[data-theme="research"] .workspace[data-has-photo="true"][data-view="2"],[data-theme="research"] .workspace[data-has-photo="true"][data-view="3"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+[data-theme="research"] .section-heading h2{font-size:28px}
+[data-theme="research"] .preview-panel{padding:16px;background:var(--mint)}
+[data-theme="research"] .result-overview{background:var(--mint)}
+[data-theme="research"] .treatment-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-left:1px solid var(--line);border-top:1px solid var(--line)}
+[data-theme="research"] .treatment-card{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px}
+[data-theme="research"] .price-grid{gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+[data-theme="research"] .price-card{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px}
+
+@media(min-width:1440px){.clinic-hero{padding-block:64px 80px}.clinic-portrait{max-width:384px}}
+@media(max-width:1150px){
+ .header-links{gap:16px}.header-inner{gap:24px}.header-actions{gap:16px}.brand-caption{font-size:11px}
+ .clinic-hero,.editorial-hero,.research-hero{gap:40px}.clinic-portrait{max-width:320px}
+ .process-section,.faq-section{gap:40px}.editorial-statement{grid-template-columns:1fr 1fr}.editorial-statement>.small-caps{grid-column:1/-1;padding:0}
+ .editorial-chapter{gap:40px}.clinic-story{gap:32px}.story-copy h2{font-size:28px}
+ [data-theme="research"] .app-layout{grid-template-columns:160px minmax(0,1fr);gap:24px}
+ [data-theme="research"] .journey{padding-right:16px}
+ [data-theme="research"] .consent-facts{grid-template-columns:1fr}
+ [data-theme="research"] .workspace[data-has-photo="true"][data-view="2"],[data-theme="research"] .workspace[data-has-photo="true"][data-view="3"]{grid-template-columns:1fr}
+ [data-theme="research"] .preview-panel{position:static}
+ .editorial-lead h1{font-size:44px}
+}
+@media(max-width:1023px){
+ :root{--gutter:32px;--section-gap:72px}
+ .header-links{display:none!important}.header-inner{min-height:88px;padding-block:20px}.header-actions{margin-left:auto}
+ .clinic-hero{gap:32px}.clinic-portrait{max-width:280px}
+ .promise-strip p{padding-inline:24px}.promise-strip strong{font-size:15px}.promise-strip span{font-size:13px}
+ .clinic-story{grid-template-columns:1fr 1fr;gap:24px}.story-copy{padding:24px 24px 24px 0}.story-copy h2{font-size:24px}
+ [data-theme="clinic"] .process-list{gap:24px}.landing h3{font-size:18px}
+ .editorial-hero{grid-template-columns:1.15fr 1fr;gap:40px}.editorial-lead h1{font-size:36px}.editorial-english{font-size:48px}
+ [data-theme="editorial"] .header-inner{min-height:88px}.editorial-bottom{margin-top:24px}
+ [data-theme="editorial"] .brand{justify-content:flex-start}.editorial-statement{padding-block:56px;gap:24px}
+ .editorial-chapter h2{font-size:28px}.process-section,.faq-section{grid-template-columns:1fr;gap:40px}
+ [data-theme="editorial"] .workspace[data-has-photo="true"][data-view="2"],[data-theme="editorial"] .workspace[data-has-photo="true"][data-view="3"]{gap:32px;grid-template-columns:1fr 1fr}
+ .research-hero{grid-template-columns:1.1fr 1fr;gap:32px;padding-block:48px}.research-hero h1{font-size:40px}.research-method{padding:24px}
+ .index-title h2{font-size:22px}.diagram-head{padding:20px;flex-direction:column;gap:4px;align-items:flex-start}
+ [data-theme="research"] .welcome-intro{grid-template-columns:1fr}.processing-spec{max-width:100%}
+ [data-theme="research"] .treatment-cards,[data-theme="research"] .price-grid{grid-template-columns:1fr}
+}
+@media(max-width:767px){
+ :root{--gutter:24px;--section-gap:56px;--hero-title:2.5rem}
+ .header-inner{padding:16px var(--gutter);min-height:80px;gap:12px}.header-actions{gap:8px}.brand-name{font-size:20px}.brand-caption{display:none}.brand-monogram{width:36px;height:36px;font-size:28px;padding-bottom:4px}.header-start{font-size:13px}.header-actions>.text-button{font-size:13px;padding-inline:4px}
+ .landing-description{font-size:16px}.hero-actions{gap:8px}.hero-actions .text-button{padding-inline:8px}
+ .clinic-hero{grid-template-columns:1fr;gap:32px;padding:40px var(--gutter)}
+ .clinic-hero .hero-copy{padding:0}.clinic-hero .eyebrow{margin-bottom:16px}.clinic-portrait{max-width:320px;width:80%;justify-self:center}
+ .promise-strip{grid-template-columns:1fr;padding-block:8px!important}.promise-strip p{border-right:0;border-bottom:1px solid var(--line);padding:20px 0!important;grid-template-columns:1fr 1fr;gap:16px}.promise-strip p:last-child{border-bottom:0}.promise-strip strong{font-size:14px}.promise-strip span{font-size:13px}
+ [data-theme="clinic"] .process-list{grid-template-columns:1fr;gap:24px;margin-top:32px}.process-list article{padding:24px 0 0}.process-section{gap:32px}.section-label>.small-caps{margin-bottom:16px}
+ .clinic-story{grid-template-columns:1fr;gap:0}.story-copy{padding:32px 24px}.story-copy h2{font-size:26px}
+ .faq-section{gap:32px}.faq-list summary{font-size:16px}.faq-list p{font-size:15px!important}
+ .landing-footer{align-items:flex-start;flex-direction:column;padding-block:32px;gap:24px}.landing-footer>.small-caps{display:none}
+ .main-container{padding:16px var(--gutter) 0}.app-topline{gap:8px;padding-bottom:16px}.app-topline .small-caps{display:none}
+ .app-topline .small-tag{font-size:12px}.journey{margin-bottom:24px!important}
+ #step-list button{font-size:12px;gap:8px;padding:8px 0;min-height:72px}.step-text{white-space:nowrap}
+ .welcome{gap:32px;padding:0 0 24px}.welcome-intro{padding:0}.main-container h1{font-size:32px}.hero-description{font-size:16px;margin-top:16px}
+ .consent-panel{padding:24px}.consent-fact p{font-size:14px}.consent-check{font-size:14px}
+ .workspace[data-has-photo="true"][data-view="2"],.workspace[data-has-photo="true"][data-view="3"]{grid-template-columns:1fr;gap:32px}
+ .preview-panel{position:static}.section-heading h2{font-size:26px}.price-toolbar{align-items:stretch;flex-direction:column;gap:8px}.price-toolbar label{max-width:none}.price-toolbar p{padding:0;font-size:13px}
+ .price-card{padding:24px}.price-main .price-range{font-size:18px}.data-note{font-size:14px}
+ [data-theme="editorial"] .header-inner{min-height:80px;padding-block:16px}.editorial-hero{grid-template-columns:1fr;padding:40px var(--gutter) 48px;gap:40px}.editorial-lead>.small-caps{margin-bottom:24px}.editorial-lead h1{font-size:40px}.editorial-english{font-size:48px;margin-top:24px}.editorial-bottom{margin-top:24px}.editorial-portrait{width:78%;max-width:360px;justify-self:end}.editorial-portrait figcaption{font-size:11px}
+ [data-theme="editorial"] .brand-name{font-size:24px}.editorial-statement{grid-template-columns:1fr;padding:40px var(--gutter);gap:24px}.editorial-statement h2{font-size:28px}.editorial-statement p{font-size:15px;padding:0}.editorial-statement>.small-caps{grid-column:auto}
+ [data-theme="editorial"] .process-list article{grid-template-columns:1fr;padding:24px 0}.process-label{grid-row:auto!important;padding:0 0 8px!important}.editorial-chapter{grid-template-columns:1fr;gap:32px}.editorial-chapter h2{font-size:28px;margin-block:16px}
+ [data-theme="editorial"] #step-list button{align-items:center;justify-content:center;gap:8px}.step-number{font-size:13px}
+ [data-theme="editorial"] .welcome{gap:32px}.welcome-intro>.small-caps{display:block;margin-bottom:16px}
+ [data-theme="editorial"] .workspace[data-has-photo="true"][data-view="2"],[data-theme="editorial"] .workspace[data-has-photo="true"][data-view="3"]{grid-template-columns:1fr;gap:32px}
+ [data-theme="editorial"] .preview-panel{order:0}.section-heading h2{font-size:26px!important}
+ [data-theme="editorial"] .treatment-card{grid-template-columns:1fr;gap:16px;padding:24px 0}.treatment-card h4{grid-row:auto!important}.treatment-card .evidence{padding-top:0}.price-grid{grid-template-columns:1fr!important}
+ .research-hero{grid-template-columns:1fr;padding:40px var(--gutter);gap:40px}.research-hero h1{font-size:36px}.research-intro>.eyebrow{font-size:13px;line-height:1.7}.research-method{padding:24px}.method-row{padding:16px 0}
+ .research-index{padding:32px var(--gutter)}.index-title{align-items:flex-start;flex-direction:column;gap:16px;margin-bottom:24px}.index-title h2{font-size:24px;max-width:15ch}.research-diagrams{grid-template-columns:1fr}.research-diagrams article{border-right:0;border-bottom:1px solid var(--line-dark)}.research-diagrams article:last-child{border-bottom:0}.diagram-head{padding:16px 24px;flex-direction:row;align-items:center}.research-diagrams svg{max-height:160px}.index-foot{font-size:13px}
+ [data-theme="research"] .app-layout{display:block}.app-stage{min-width:0}
+ [data-theme="research"] .journey{position:static;border:0;border-bottom:1px solid var(--line);padding:0 0 16px}
+ [data-theme="research"] #step-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+ [data-theme="research"] #step-list button{flex-direction:column;justify-content:center;padding:8px 0;font-size:12px;gap:8px}
+ [data-theme="research"] .welcome-intro{gap:16px;padding-bottom:24px}.processing-spec>div{padding:12px 0;font-size:14px}
+ [data-theme="research"] .consent-panel{padding:24px}.consent-panel #begin{max-width:none!important}.panel-footnote{text-align:center!important}
+ [data-theme="research"] .treatment-card,[data-theme="research"] .price-card{padding:24px}
+}
+@media(max-width:374px){:root{--gutter:16px}.brand-monogram{display:none}.header-inner{gap:8px}.header-actions{gap:8px}.header-start{font-size:12px}.hero-actions{flex-direction:column;align-items:stretch}.landing h1{font-size:32px}.promise-strip p{grid-template-columns:1fr;gap:4px}.consent-panel{padding:16px!important}.price-main .price-range{font-size:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.landing *{transition:none!important;animation:none!important}}

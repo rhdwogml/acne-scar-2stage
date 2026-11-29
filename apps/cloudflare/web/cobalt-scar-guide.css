@@ -1,0 +1,29 @@
+/* Educational diagrams for Cobalt Soft only; colours inherit its palette. */
+.scar-guide{--scar-guide-gap:32px;--scar-guide-panel:#f1f5ff;--scar-guide-fill:#d9e4ff;--scar-guide-line:#2349d8;--scar-guide-small:14px;--scar-guide-body:16px;padding-block:var(--premium-space);border-bottom:1px solid var(--line)}
+.scar-guide-heading{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end;margin-bottom:48px}
+.scar-guide-heading>p{font-size:var(--scar-guide-body);line-height:1.8;color:var(--muted);max-width:45ch}
+.scar-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--scar-guide-gap)}
+.scar-guide-type{min-width:0;display:flex;flex-direction:column;border-top:1px solid var(--line-dark);padding-top:24px}
+.scar-guide-type-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+.scar-guide-type-head h3{font-family:var(--font);font-size:24px;font-weight:550;line-height:1.4}
+.scar-guide-type-head p{font-size:var(--scar-guide-small);line-height:1.7;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+.scar-guide-number{font-size:var(--scar-guide-small);letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.scar-guide .scar-guide-figure{margin:0 0 24px;background:var(--scar-guide-panel);padding:16px}
+.scar-guide-diagram{display:block;width:100%;height:auto;color:var(--scar-guide-line)}
+.scar-guide-diagram .scar-fill{fill:var(--scar-guide-fill)}
+.scar-guide-diagram .scar-outline{stroke:currentColor;stroke-width:3;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.scar-guide-diagram .scar-reference{stroke:var(--line-dark);stroke-dasharray:4 6;stroke-width:1;fill:none}
+.scar-guide .scar-guide-figure figcaption{font-size:var(--scar-guide-small);line-height:1.7;color:var(--body);padding-top:8px}
+.scar-guide-summary{font-size:18px;line-height:1.7;font-weight:550;color:var(--ink);margin-bottom:8px}
+.scar-guide-description{font-size:var(--scar-guide-body);line-height:1.8;color:var(--body);margin-bottom:24px}
+.scar-guide-question{margin-top:auto;border-block:1px solid var(--line);padding:0;background:transparent}
+.scar-guide-question summary{cursor:pointer;font-size:var(--scar-guide-small);line-height:1.7;font-weight:550;color:var(--accent);padding:16px 0;min-height:48px}
+.scar-guide-question p{font-size:var(--scar-guide-body);line-height:1.8;color:var(--body);padding-bottom:16px}
+.scar-guide-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;border-top:1px solid var(--line);padding-top:24px;margin-top:40px}
+.scar-guide-note{font-size:var(--scar-guide-small);color:var(--muted);line-height:1.8;max-width:75ch}
+.scar-guide-source{margin-top:12px;font-size:var(--scar-guide-small);line-height:1.7;color:var(--muted)}
+.scar-guide-source summary{cursor:pointer;min-height:44px;padding-block:8px}
+.scar-guide-source a{display:inline-block;padding-block:8px;min-height:44px;color:var(--accent)}
+.scar-guide-bottom .text-button{white-space:nowrap;font-size:var(--scar-guide-body);color:var(--accent);border-bottom:1px solid currentColor}
+@media(max-width:1023px){.scar-guide{--scar-guide-gap:24px}.scar-guide-heading{gap:32px}.scar-guide-type-head{gap:8px}.scar-guide-type-head h3{font-size:20px}}
+@media(max-width:767px){.scar-guide{padding-block:64px}.scar-guide-heading{grid-template-columns:1fr;gap:24px;margin-bottom:32px}.scar-guide-grid{grid-template-columns:1fr;gap:40px}.scar-guide-type-head h3{font-size:24px}.scar-guide-figure{max-width:100%}.scar-guide-bottom{grid-template-columns:1fr;align-items:start}.scar-guide-bottom .text-button{justify-self:start}.scar-guide-question{margin-top:0}}

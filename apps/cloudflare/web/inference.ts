@@ -40,7 +40,7 @@ export async function getModelInfo(): Promise<ModelInfo> {
 function getRunner() {
   runnerPromise ??= getModelInfo().then((info) => createInference({
     baseUrl: serviceUrl('/models'),
-    wasmPaths: new URL('/runtime/', location.href).href,
+    wasmPaths: new URL('runtime/', new URL(import.meta.env.BASE_URL, location.href)).href,
     cacheName: `painkiller-official-${info.source.commit}`,
   })).catch((reason) => {
     runnerPromise = undefined;

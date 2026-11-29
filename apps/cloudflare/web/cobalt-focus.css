@@ -1,0 +1,62 @@
+/* Cobalt-specific refinement: no other design entry imports these rules. */
+[data-cobalt-focus]{--focus-navy:#101f43;--focus-blue:#2349d8;--focus-ice:#eef3ff;--focus-silver:#e1e7f0;--focus-gap:24px;--focus-peek:72px;--focus-motion:220ms}
+[data-cobalt-focus] .premium-header{background:#fff;border-bottom:1px solid var(--focus-silver)}
+[data-cobalt-focus] .premium-wordmark{font-size:32px;letter-spacing:-.04em}
+[data-cobalt-focus] .premium-header .header-start{font-size:14px;border-bottom:2px solid var(--focus-blue);min-height:48px}
+[data-cobalt-focus] .cobalt-scroll-scene{--focus-photo-scale:1;--focus-hero-height:0px;--focus-top:0px;--focus-distance:0px;background:var(--focus-navy);max-width:1920px;margin:auto}
+[data-cobalt-focus] .cobalt-scroll-scene[data-pinned="true"]{height:calc(var(--focus-hero-height) + var(--focus-distance))}
+[data-cobalt-focus] .cobalt-scroll-scene[data-pinned="true"] .cobalt-hero{position:sticky;top:var(--focus-top)}
+[data-cobalt-focus] .cobalt-hero{background:var(--focus-navy);grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+[data-cobalt-focus] .cobalt-hero-copy{padding:64px var(--premium-gutter) 40px;min-height:600px}
+[data-cobalt-focus] .cobalt-hero-copy h1{font-size:clamp(36px,4.25vw,64px);font-weight:550;line-height:1.4;letter-spacing:0;word-break:keep-all}
+[data-cobalt-focus] .cobalt-hero-copy h1 span{color:#b8ccff}
+[data-cobalt-focus] .cobalt-hero-copy .premium-kicker{font-size:12px;letter-spacing:.1em;color:#dbe5ff}
+[data-cobalt-focus] .cobalt-hero-copy>p:not(.premium-kicker){font-size:16px;line-height:1.8;max-width:36ch}
+[data-cobalt-focus] .cobalt-hero-copy .hero-actions{gap:24px;margin-top:40px}
+[data-cobalt-focus] .cobalt-hero-copy .light-button{background:#fff;color:var(--focus-navy);min-height:56px;padding:16px 28px}
+[data-cobalt-focus] .hero-foot{font-size:13px;line-height:1.7;margin-top:48px;gap:16px;flex-wrap:wrap}
+[data-cobalt-focus] .cobalt-hero-photo{background:var(--focus-blue);height:clamp(600px,44vw,720px);min-height:600px;display:grid;grid-template-rows:minmax(0,1fr) auto}
+[data-cobalt-focus] .cobalt-photo-window{min-height:0;transform:scale(var(--focus-photo-scale));transform-origin:center;transition:none}
+[data-cobalt-focus] .premium-landing .cobalt-photo-window img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center 38%}
+[data-cobalt-focus] .cobalt-hero-photo figcaption{position:static;max-width:none;background:var(--focus-blue);color:#fff;padding:16px 24px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+[data-cobalt-focus] .cobalt-hero-photo figcaption span{font-size:12px;color:#fff;margin:0}
+[data-cobalt-focus] .cobalt-intro-strip{background:#fff;border-bottom:1px solid var(--focus-silver);padding-block:32px}
+[data-cobalt-focus] .cobalt-intro-strip>p:not(.premium-kicker){font-size:20px;line-height:1.7}
+[data-cobalt-focus] .cobalt-process{padding-block:96px}
+[data-cobalt-focus] .premium-section-heading h2{font-size:clamp(30px,3vw,44px);line-height:1.45;letter-spacing:0}
+[data-cobalt-focus] .premium-section-heading>p{font-size:16px;line-height:1.8}
+[data-cobalt-focus] .cobalt-carousel{border-top:0}
+[data-cobalt-focus] .focus-stage-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}
+[data-cobalt-focus] .focus-stage-picker button{display:flex;align-items:center;gap:16px;min-height:64px;padding:16px 24px;text-align:left;border:1px solid var(--line-dark);background:#fff;color:var(--ink);font-size:16px;letter-spacing:.02em;transition:background var(--focus-motion) ease-out,color var(--focus-motion) ease-out}
+[data-cobalt-focus] .focus-stage-picker button[aria-pressed="true"]{background:var(--focus-navy);border-color:var(--focus-navy);color:#fff}
+[data-cobalt-focus] .focus-stage-picker button[aria-pressed="true"] .focus-stage-number{color:#c5d5ff}
+[data-cobalt-focus] .focus-stage-number{display:block;color:var(--accent);font-size:14px;font-variant-numeric:tabular-nums}
+[data-cobalt-focus] .cobalt-carousel .carousel-track{position:relative;gap:var(--focus-gap);padding-block:4px;align-items:stretch}
+[data-cobalt-focus] .cobalt-carousel .carousel-slide{flex:0 0 calc(100% - var(--focus-peek));width:calc(100% - var(--focus-peek));border:1px solid var(--line)}
+[data-cobalt-focus] .cobalt-carousel .carousel-track::after{content:"";display:block;flex:0 0 calc(var(--focus-peek) - var(--focus-gap))}
+[data-cobalt-focus] .process-slide{background:#fff;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+[data-cobalt-focus] .process-slide-copy{padding:40px;min-height:420px}
+[data-cobalt-focus] .process-slide-copy h3{font-size:32px;line-height:1.45;word-break:keep-all}
+[data-cobalt-focus] .process-slide-copy>p{font-size:16px;line-height:1.8}
+[data-cobalt-focus] .process-slide-art{background:var(--focus-ice);padding:32px}
+[data-cobalt-focus] .process-chip{font-size:14px;line-height:1.7;letter-spacing:0}
+[data-cobalt-focus] .focus-current{font-size:14px;color:var(--muted);line-height:1.7}
+[data-cobalt-focus] .carousel-count,[data-cobalt-focus] .carousel-hint{font-size:14px}
+[data-cobalt-focus] .carousel-prev,[data-cobalt-focus] .carousel-next{font-size:14px;min-height:48px}
+[data-cobalt-focus] .cobalt-principles{padding-block:40px 96px;gap:80px}
+[data-cobalt-focus] .chapter-symbol{font-size:32px;letter-spacing:.08em;border-bottom:1px solid var(--focus-silver);padding-bottom:24px}
+[data-cobalt-focus] .cobalt-water-panel{background:var(--focus-navy)}
+[data-cobalt-focus] .premium-footer{background:var(--focus-navy)}
+[data-cobalt-focus] .main-container .result-overview{max-width:none;background:var(--focus-navy);padding:32px;border:0;gap:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-cobalt-focus] .main-container .result-overview strong{font-size:clamp(32px,4vw,48px)}
+[data-cobalt-focus] .main-container .result-overview .od-stat>span{font-size:14px}
+[data-cobalt-focus] #ux-result-photo-slot .preview-panel{border:0;padding:0;background:#fff}
+[data-cobalt-focus] #ux-lesion-panel{border:1px solid var(--line);border-top:3px solid var(--focus-blue);background:#fff;padding:24px}
+[data-cobalt-focus] #ux-lesion-title{font-size:24px;line-height:1.5}
+[data-cobalt-focus] .main-container .consent-panel{background:var(--focus-ice);border:1px solid var(--line)}
+[data-cobalt-focus] .main-container .ux-next-hint{background:var(--focus-ice)}
+@media(hover:hover){[data-cobalt-focus] .focus-stage-picker button:not([aria-pressed="true"]):hover{background:var(--focus-ice);border-color:var(--accent)}[data-cobalt-focus] .cobalt-hero-copy .light-button:hover{background:#dfe8ff;color:var(--focus-navy)}}
+@media(max-width:1199px){[data-cobalt-focus] .cobalt-hero-copy{padding:48px 40px 32px}[data-cobalt-focus] .hero-foot{flex-direction:column;align-items:flex-start}[data-cobalt-focus] .process-slide-copy{padding:32px}[data-cobalt-focus] .process-slide-copy h3{font-size:28px}[data-cobalt-focus] .process-slide-art{padding:24px}}
+@media(max-width:1023px){[data-cobalt-focus] .cobalt-hero-copy{padding-inline:32px;min-height:560px}[data-cobalt-focus] .cobalt-hero-photo{height:560px;min-height:560px}[data-cobalt-focus] .cobalt-hero-photo figcaption{display:grid;gap:4px;padding:16px}[data-cobalt-focus] .cobalt-hero-copy .hero-actions{flex-direction:column;align-items:flex-start;gap:16px}[data-cobalt-focus] .focus-stage-picker button{padding:16px;gap:12px}[data-cobalt-focus] .process-slide-copy h3{font-size:26px}[data-cobalt-focus] .process-slide-copy{padding:24px}[data-cobalt-focus] .process-slide-art{padding:20px}[data-cobalt-focus] .cobalt-principles{gap:40px}}
+@media(max-width:767px){[data-cobalt-focus]{--focus-peek:32px;--focus-gap:16px}[data-cobalt-focus] .cobalt-scroll-scene[data-pinned="true"]{height:auto}[data-cobalt-focus] .cobalt-scroll-scene[data-pinned="true"] .cobalt-hero{position:static}[data-cobalt-focus] .cobalt-hero{grid-template-columns:1fr}[data-cobalt-focus] .cobalt-hero-copy{padding:40px 24px 32px;min-height:0}[data-cobalt-focus] .cobalt-hero-copy h1{font-size:36px}[data-cobalt-focus] .cobalt-hero-copy .hero-actions{flex-direction:row;align-items:center;gap:16px;margin-top:32px}[data-cobalt-focus] .cobalt-hero-copy .light-button{padding:16px 24px;font-size:15px}[data-cobalt-focus] .hero-foot{margin-top:32px;flex-direction:row;gap:8px 24px;font-size:12px}[data-cobalt-focus] .cobalt-hero-photo{height:440px;min-height:0}[data-cobalt-focus] .cobalt-hero-photo figcaption{display:flex;padding:16px 24px;gap:16px;font-size:13px}[data-cobalt-focus] .cobalt-hero-photo figcaption span{font-size:11px}[data-cobalt-focus] .cobalt-intro-strip{padding:24px}[data-cobalt-focus] .cobalt-intro-strip>p:not(.premium-kicker){font-size:16px}[data-cobalt-focus] .cobalt-process{padding-block:64px}[data-cobalt-focus] .focus-stage-picker{gap:8px;margin-bottom:20px}[data-cobalt-focus] .focus-stage-picker button{display:grid;justify-items:start;gap:8px;padding:12px;font-size:14px;min-height:80px}[data-cobalt-focus] .focus-stage-number{font-size:12px}[data-cobalt-focus] .process-slide{grid-template-columns:1fr;grid-template-rows:auto 300px}[data-cobalt-focus] .process-slide-copy{min-height:320px;padding:28px 24px}[data-cobalt-focus] .process-slide-copy h3{font-size:28px}[data-cobalt-focus] .process-slide-art{padding:20px}[data-cobalt-focus] .process-chip{font-size:13px}[data-cobalt-focus] .cobalt-carousel .carousel-controls{align-items:flex-start;gap:16px}[data-cobalt-focus] .focus-current{max-width:15ch;font-size:13px}[data-cobalt-focus] .carousel-count{font-size:12px;min-width:48px}[data-cobalt-focus] .carousel-hint{font-size:13px}[data-cobalt-focus] .carousel-prev,[data-cobalt-focus] .carousel-next{min-width:48px;font-size:13px;padding:8px}[data-cobalt-focus] .cobalt-principles{padding-block:0 64px}[data-cobalt-focus] .main-container .result-overview{padding:24px;gap:24px}[data-cobalt-focus] #ux-result-photo-slot .preview-panel{padding:0}[data-cobalt-focus] #ux-lesion-panel{padding:24px}[data-cobalt-focus] .main-container .explanation-heading{align-items:stretch;flex-direction:column;gap:24px}}
+@media(prefers-reduced-motion:reduce){[data-cobalt-focus] .cobalt-scroll-scene[data-pinned="true"]{height:auto}[data-cobalt-focus] .cobalt-scroll-scene[data-pinned="true"] .cobalt-hero{position:static}[data-cobalt-focus] .cobalt-photo-window{transform:none}[data-cobalt-focus] .focus-stage-picker button{transition:none}}

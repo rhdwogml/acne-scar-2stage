@@ -1,126 +1,164 @@
 <!doctype html>
-<html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="사진 분석과 문헌·지역 가격을 통한 여드름 흉터 상담 준비" />
-    <title>패인킬러 · 여드름 흉터 분석</title>
-  </head>
-  <body>
-    <main>
-      <h1>패인킬러 · 여드름 흉터 분석</h1>
-      <ol id="step-list" aria-label="이용 순서">
-        <li data-step-label="1" aria-current="step">이용 동의</li>
-        <li data-step-label="2">사진 입력</li>
-        <li data-step-label="3">분석 결과</li>
-        <li data-step-label="4">시술 참고 정보</li>
-        <li data-step-label="5">지역 가격</li>
+<html lang="ko" data-theme="cobalt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="내 피부를 이해하는 첫걸음. 기기 내 AI 흉터 분석과 시술·지역 가격 참고 자료로 피부과 상담을 준비하세요." />
+  <meta name="theme-color" content="#2349d8" />
+  <title>패인킬러 · 내 피부를 보는, 더 선명한 시선</title>
+  <link rel="stylesheet" href="./web/styles.css" /><link rel="stylesheet" href="./web/variants.css" />
+  <link rel="stylesheet" href="./web/premium.css" /><link rel="stylesheet" href="./web/cobalt-ux.css" /><link rel="stylesheet" href="./web/cobalt-focus.css" />
+<link rel="stylesheet" href="./web/cobalt-scar-guide.css" /><link rel="stylesheet" href="./web/refined-clinic.css" /><link rel="stylesheet" href="./web/cobalt-elevated.css" /></head>
+<body data-cobalt-edition="clarity" data-refined="cobalt" data-mode="home" data-ux="cobalt" data-cobalt-focus>
+  <a href="#landing" class="skip-link">본문으로 이동</a>
+<div class="reading-progress" aria-hidden="true"></div><header class="site-header premium-header"><div class="header-inner"><button type="button" class="brand" data-home aria-label="패인킬러 홈"><img class="cb-brand-logo" src="./assets/brand/painkiller-logo.svg" width="502" height="160" alt="패인킬러" /></button><nav class="header-links" aria-label="서비스 소개"><button type="button" data-section="scar-guide">흉터 유형</button><button type="button" data-section="our-principles">서비스 원칙</button><button type="button" data-section="common-questions">자주 묻는 질문</button></nav><div class="header-actions"><button type="button" id="help-open" class="text-button">이용 안내</button><button type="button" class="header-start" data-start>내 사진 분석하기</button></div></div></header><div id="landing" class="landing premium-landing" tabindex="-1"><section class="cb-hero" aria-labelledby="clinic-title">
+  <div class="cb-hero-heading"><div><h1 id="clinic-title">내 피부를 보는,<br><span>더 선명한 시선.</span></h1></div>
+  <div class="cb-hero-summary"><p>사진으로 여드름 흉터 후보와 유형을 살펴보고, <span class="cb-keep">시술·가격</span> 참고 정보로 피부과 상담을 준비하세요.</p><div class="cb-hero-actions"><button type="button" class="button" data-start>내 사진 분석하기</button><button type="button" class="text-button" data-scroll="scar-guide">흉터 유형 알아보기</button></div></div></div>
+  <div class="cb-visual"><figure class="cb-photo"><img src="./assets/stock/cobalt-skin.jpg" width="1000" height="1815" alt="자연스러운 피부 질감이 보이는 인물 소개 화보" fetchpriority="high"></figure><div class="cb-visual-note"><div><h2>관찰하고, 이해하고.<br>나의 상담을 준비하고.</h2></div><div><p>혼자 고민하던 피부의 흔적을<br>차근차근 알아가는 첫걸음.</p></div></div></div>
+  <div class="cb-hero-meta"><ul class="cb-trust"><li>기기 안에서 사진 분석</li><li>요청할 때만 쉬운 설명</li><li>상담을 위한 참고 정보</li></ul></div>
+</section>
+<section id="scar-guide" class="scar-guide premium-container" aria-labelledby="scar-guide-title" tabindex="-1">
+ <header class="scar-guide-heading" data-reveal>
+  <div><h2 id="scar-guide-title">세 가지 모양,<br><em>차이를 알아가는 시간.</em></h2></div>
+  <p>패인 흉터에도 서로 다른 형태가 있어요.<br>대표적인 세 가지 모양을 살펴보며,<br>내 피부에 대해 궁금한 점을 떠올려 보세요.</p>
+ </header>
+ <div class="cb-scar-tabs" role="tablist" aria-label="흉터 모양 비교"><button type="button" role="tab" id="cb-scar-tab-0" data-cb-scar-tab="0" aria-selected="true" aria-controls="cb-scar-panel-0" tabindex="0"><span aria-hidden="true">01</span>아이스픽</button><button type="button" role="tab" id="cb-scar-tab-1" data-cb-scar-tab="1" aria-selected="false" aria-controls="cb-scar-panel-1" tabindex="-1"><span aria-hidden="true">02</span>박스카</button><button type="button" role="tab" id="cb-scar-tab-2" data-cb-scar-tab="2" aria-selected="false" aria-controls="cb-scar-panel-2" tabindex="-1"><span aria-hidden="true">03</span>롤링</button></div>
+ <div class="scar-guide-grid">
+  <article class="scar-guide-type" id="cb-scar-panel-0" data-cb-scar-panel="0" role="tabpanel" aria-labelledby="cb-scar-tab-0" tabindex="0">
+   <div class="scar-guide-type-head"><div><h3>아이스픽형</h3><p lang="en">Ice pick</p></div><span class="scar-guide-number" aria-hidden="true">01</span></div>
+   <figure class="scar-guide-figure"><svg class="scar-guide-diagram" viewBox="0 0 320 184" width="320" height="184" role="img" aria-labelledby="refined-cobalt-0-title refined-cobalt-0-desc"><title id="refined-cobalt-0-title">아이스픽형 피부 단면 개념도</title><desc id="refined-cobalt-0-desc">형태의 차이를 이해하기 위한 그림으로 실제 피부의 크기나 깊이 비율을 나타내지 않습니다.</desc><defs><clipPath id="refined-cobalt-0-clip"><path d="M16 48H138L160 144L182 48H304V162H16Z"/></clipPath></defs><g clip-path="url(#refined-cobalt-0-clip)"><rect class="skin-layer-base" x="16" y="48" width="288" height="114"/><rect class="skin-layer-middle" x="16" y="48" width="288" height="62"/><path class="skin-layer-top" d="M16 48H138L160 144L182 48H304V162H16Z" fill="none" style="fill:none;stroke:var(--skin-top);stroke-width:16"/><g class="skin-guide" opacity=".5"><path d="M16 92H304M16 138H304"/></g></g><path class="skin-guide" d="M16 48H304"/><path class="skin-contour" d="M16 48H138L160 144L182 48H304"/><path class="skin-guide" d="M20 30H86"/><text x="20" y="23">원래 피부 표면</text><text x="16" y="181">피부 단면</text></svg><figcaption>좁은 입구에서 깊게 이어지는 모양</figcaption></figure>
+   <p class="scar-guide-summary">작고 깊게 패여 보여요.</p><p class="scar-guide-description">입구가 좁고 아래로 깊어지는 형태예요. 단면은 끝으로 갈수록 좁아지는 V자에 가까워요.</p>
+   <details class="scar-guide-question"><summary>상담에서는 이렇게 물어보세요</summary><p>“제 흉터의 깊이는 어느 정도인가요? 깊이에 따라 살펴볼 시술이 달라지나요?”</p></details>
+  </article>
+  <article class="scar-guide-type" id="cb-scar-panel-1" data-cb-scar-panel="1" role="tabpanel" aria-labelledby="cb-scar-tab-1" tabindex="0" hidden>
+   <div class="scar-guide-type-head"><div><h3>박스카형</h3><p lang="en">Boxcar</p></div><span class="scar-guide-number" aria-hidden="true">02</span></div>
+   <figure class="scar-guide-figure"><svg class="scar-guide-diagram" viewBox="0 0 320 184" width="320" height="184" role="img" aria-labelledby="refined-cobalt-1-title refined-cobalt-1-desc"><title id="refined-cobalt-1-title">박스카형 피부 단면 개념도</title><desc id="refined-cobalt-1-desc">형태의 차이를 이해하기 위한 그림으로 실제 피부의 크기나 깊이 비율을 나타내지 않습니다.</desc><defs><clipPath id="refined-cobalt-1-clip"><path d="M16 48H106V112Q106 120 114 120H206Q214 120 214 112V48H304V162H16Z"/></clipPath></defs><g clip-path="url(#refined-cobalt-1-clip)"><rect class="skin-layer-base" x="16" y="48" width="288" height="114"/><rect class="skin-layer-middle" x="16" y="48" width="288" height="62"/><path class="skin-layer-top" d="M16 48H106V112Q106 120 114 120H206Q214 120 214 112V48H304V162H16Z" fill="none" style="fill:none;stroke:var(--skin-top);stroke-width:16"/><g class="skin-guide" opacity=".5"><path d="M16 92H304M16 138H304"/></g></g><path class="skin-guide" d="M16 48H304"/><path class="skin-contour" d="M16 48H106V112Q106 120 114 120H206Q214 120 214 112V48H304"/><path class="skin-guide" d="M20 30H86"/><text x="20" y="23">원래 피부 표면</text><text x="16" y="181">피부 단면</text></svg><figcaption>경계가 뚜렷하고 바닥이 넓은 모양</figcaption></figure>
+   <p class="scar-guide-summary">패인 곳의 경계가 또렷해요.</p><p class="scar-guide-description">둥글거나 타원형으로 패이고, 주변 피부와의 경계가 비교적 분명한 형태예요.</p>
+   <details class="scar-guide-question"><summary>상담에서는 이렇게 물어보세요</summary><p>“제 흉터의 경계와 깊이는 어떤 편인가요? 어떤 부분을 먼저 살펴보면 좋을까요?”</p></details>
+  </article>
+  <article class="scar-guide-type" id="cb-scar-panel-2" data-cb-scar-panel="2" role="tabpanel" aria-labelledby="cb-scar-tab-2" tabindex="0" hidden>
+   <div class="scar-guide-type-head"><div><h3>롤링형</h3><p lang="en">Rolling</p></div><span class="scar-guide-number" aria-hidden="true">03</span></div>
+   <figure class="scar-guide-figure"><svg class="scar-guide-diagram" viewBox="0 0 320 184" width="320" height="184" role="img" aria-labelledby="refined-cobalt-2-title refined-cobalt-2-desc"><title id="refined-cobalt-2-title">롤링형 피부 단면 개념도</title><desc id="refined-cobalt-2-desc">형태의 차이를 이해하기 위한 그림으로 실제 피부의 크기나 깊이 비율을 나타내지 않습니다.</desc><defs><clipPath id="refined-cobalt-2-clip"><path d="M16 48H48C96 48 108 110 160 110S224 48 272 48H304V162H16Z"/></clipPath></defs><g clip-path="url(#refined-cobalt-2-clip)"><rect class="skin-layer-base" x="16" y="48" width="288" height="114"/><rect class="skin-layer-middle" x="16" y="48" width="288" height="62"/><path class="skin-layer-top" d="M16 48H48C96 48 108 110 160 110S224 48 272 48H304V162H16Z" fill="none" style="fill:none;stroke:var(--skin-top);stroke-width:16"/><g class="skin-guide" opacity=".5"><path d="M16 92H304M16 138H304"/></g></g><path class="skin-guide" d="M16 48H304"/><path class="skin-contour" d="M16 48H48C96 48 108 110 160 110S224 48 272 48H304"/><path class="skin-guide" d="M20 30H86"/><text x="20" y="23">원래 피부 표면</text><text x="16" y="181">피부 단면</text></svg><figcaption>넓고 완만하게 굽이치는 모양</figcaption></figure>
+   <p class="scar-guide-summary">물결처럼 완만하게 패여요.</p><p class="scar-guide-description">넓은 범위가 부드러운 경사를 이루며 내려가는 형태예요. 피부 표면이 굴곡져 보일 수 있어요.</p>
+   <details class="scar-guide-question"><summary>상담에서는 이렇게 물어보세요</summary><p>“이 굴곡은 어떤 특징이 있나요? 제 피부에서 함께 확인해야 할 부분이 있을까요?”</p></details>
+  </article>
+ </div>
+ <div class="scar-guide-bottom"><div><p class="scar-guide-note">여러 흉터 유형이 함께 나타날 수 있어요. 내 피부의 유형은 상담에서 확인해 보세요.</p><details class="scar-guide-source"><summary>설명의 참고 자료</summary><a href="https://dermnetnz.org/topics/acne-scarring" target="_blank" rel="noopener noreferrer">DermNet · Acne scarring (새 탭)</a></details></div><button type="button" class="text-button" data-scroll="how-it-works">이용 과정 보기</button></div>
+</section>
+<section id="how-it-works" class="cobalt-process premium-container" tabindex="-1"><header class="premium-section-heading" data-reveal><div><h2>사진 한 장에서,<br /><em>나를 위한 질문까지.</em></h2></div><p>사진부터 상담 준비까지.<br />궁금한 과정부터 골라 살펴보세요.</p></header><div class="premium-carousel cobalt-carousel" data-focus-carousel role="region" aria-roledescription="캐러셀" aria-label="서비스 이용 과정"><div class="focus-stage-picker" role="group" aria-label="살펴볼 이용 과정"><button type="button" data-focus-go="0" aria-pressed="true"><span class="focus-stage-number">01</span><span>사진 관찰</span></button><button type="button" data-focus-go="1" aria-pressed="false"><span class="focus-stage-number">02</span><span>유형 이해</span></button><button type="button" data-focus-go="2" aria-pressed="false"><span class="focus-stage-number">03</span><span>상담 준비</span></button></div><div class="carousel-track" tabindex="0" aria-label="이용 과정 · 좌우 방향키 또는 위의 과정 버튼으로 이동"><article class="carousel-slide process-slide" role="group" aria-roledescription="슬라이드" aria-label="1 / 3 사진 관찰"><div class="process-slide-copy"><span class="slide-kicker">01 / OBSERVE</span><h3>어디에 있는지,<br />사진으로 관찰해요.</h3><p>사진 속 흉터 후보 위치를 찾아 표시해요. 밝고 선명한 사진을 준비해 주세요.</p><span class="process-chip">원본 사진 서버 전송 없음</span></div><div class="process-slide-art"><svg class="flow-art" viewBox="0 0 480 280" width="480" height="280" role="img" aria-label="사진 안의 후보 영역을 찾는 과정을 표현한 개념도"><rect x="72" y="24" width="336" height="232" rx="8" fill="var(--art-paper)" stroke="currentColor" stroke-opacity=".3"/><path d="M112 88V64h24M344 64h24v24M112 192v24h24M344 216h24v-24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M152 106c32-44 68 32 104-6s64 10 66 44-36 60-66 40-70 34-94-4-24-56-10-74Z" fill="var(--art-tint)"/><path d="M158 130c40-24 48 38 88 0s56-8 64 16" stroke="currentColor" opacity=".25" fill="none"/><rect x="177" y="104" width="48" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="263" y="145" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><text x="182" y="98" fill="currentColor" font-size="12">01</text><text x="268" y="139" fill="currentColor" font-size="12">02</text></svg></div></article><article class="carousel-slide process-slide" role="group" aria-roledescription="슬라이드" aria-label="2 / 3 유형 이해"><div class="process-slide-copy"><span class="slide-kicker">02 / UNDERSTAND</span><h3>어떤 유형인지,<br />차근차근 이해해요.</h3><p>각 영역의 유형별 분류 확률을 살펴보세요. 어려운 설명은 요청할 때 쉽게 풀어 드려요.</p><span class="process-chip">모델 출력은 진단 정확도가 아니에요</span></div><div class="process-slide-art"><div class="type-art" aria-label="분석 결과 화면의 구성 안내"><div><span>후보 위치</span><strong>사진 위에서 확인</strong></div><div><span>유형별 확률</span><strong>영역마다 비교</strong></div><div><span>시술 참고 정보</span><strong>문헌과 함께 탐색</strong></div></div></div></article><article class="carousel-slide process-slide" role="group" aria-roledescription="슬라이드" aria-label="3 / 3 상담 준비"><div class="process-slide-copy"><span class="slide-kicker">03 / PREPARE</span><h3>무엇을 물어볼지,<br />상담을 준비해요.</h3><p>시술 참고 정보와 지역 가격 자료를 바탕으로 상담에서 나눌 질문을 생각해 보세요.</p><span class="process-chip">지역 가격은 시연용 자료</span></div><div class="process-slide-art"><div class="note-art"><h3>상담에서 물어볼 것</h3><ul><li>제 흉터는 어떤 유형인가요?</li><li>각 시술의 장단점은 무엇인가요?</li><li>예상 횟수와 비용은 어떻게 되나요?</li></ul></div></div></article></div><div class="cb-carousel-progress" aria-hidden="true"><span></span></div><div class="carousel-controls"><p class="focus-current" aria-live="polite" aria-atomic="true">사진으로 흉터 후보 위치 살펴보기</p><div class="carousel-navigation"><span class="carousel-count" aria-live="polite" aria-atomic="true">01 / 03</span><button type="button" class="carousel-prev" aria-label="이전 가이드" disabled>이전</button><button type="button" class="carousel-next" aria-label="다음 가이드">다음</button></div></div></div></section>
+<section id="our-principles" class="cobalt-principles premium-container" tabindex="-1" data-story><div class="story-anchor"><div><h2>분명한 원칙으로,<br /><em>가까운 곳에서.</em></h2><p>더 많이 수집하기보다,<br />필요한 정보만 연결합니다.</p><ol class="story-index"><li data-story-label="0" aria-current="step">사진은 내 기기에서</li><li data-story-label="1">설명은 선택할 때만</li><li data-story-label="2">판단은 전문의와 함께</li></ol></div></div><div class="story-chapters"><article data-story-chapter="0" data-reveal><div class="chapter-symbol" aria-hidden="true">LOCAL</div><h3>가장 개인적인 사진은<br />기기 안에 머물러요.</h3><p>사진 분석은 사용자 브라우저에서 실행해요. 원본 사진을 서버로 보내지 않고, 페이지를 닫거나 초기화하면 사진과 결과를 지워요.</p></article><article data-story-chapter="1" data-reveal><div class="chapter-symbol" aria-hidden="true">CHOICE</div><h3>설명이 필요할 때,<br />요약만 연결해요.</h3><p>‘쉬운 설명’을 직접 눌렀을 때만 유형별 확률과 선택 지역을 서버에 보내요. 사진은 전송하지 않아요.</p></article><article data-story-chapter="2" data-reveal><div class="chapter-symbol" aria-hidden="true">CONTEXT</div><h3>결과의 끝은,<br />더 나은 질문이에요.</h3><p>연구·교육용 모델의 분석은 진단이 아닙니다. 참고 정보를 토대로 전문의와 함께 실제 피부 상태와 시술의 적합성을 확인하세요.</p></article></div></section>
+<section class="cobalt-water-panel"><div class="water-photo"><img src="./images/premium/cobalt-water.jpg" width="1280" height="853" alt="햇빛이 비치는 맑은 푸른 물결" loading="lazy" /></div><div class="water-copy" data-reveal><h2>복잡했던 고민에,<br />조금 더 선명한 시작.</h2><p>내 피부를 이해하는 첫걸음을 시작해 보세요.</p><button type="button" class="button light-button" data-start>내 사진 분석하기</button></div></section><section id="common-questions" class="premium-faq premium-container" tabindex="-1"><div data-reveal><h2>시작하기 전,<br /><em>궁금했던 이야기.</em></h2></div><div class="faq-list" data-reveal><details><summary>내 사진이 서버에 저장되나요?</summary><p>아니요. 사진 분석은 사용자 기기에서 실행합니다. 원본 사진은 서버로 보내지 않으며, 사진과 결과는 페이지를 닫거나 초기화하면 지워집니다. 모델 파일은 다음 분석을 위해 기기에 보관할 수 있습니다.</p></details><details><summary>‘쉬운 설명’은 어떻게 만들어지나요?</summary><p>직접 요청할 때만 유형별 확률과 선택 지역을 서버에 보냅니다. 사진은 보내지 않습니다. AI 설명을 사용할 수 없으면 같은 분석 요약에 기반한 기본 설명을 제공합니다.</p></details><details><summary>분석 결과로 시술을 결정해도 되나요?</summary><p>결과는 상담을 준비하기 위한 참고 정보입니다. 연구·교육용 모델이라 검출과 분류에 오류가 있을 수 있습니다. 정확한 진단과 시술 결정은 피부과 전문의와 상담해 주세요.</p></details><details><summary>지역 가격은 현재 병원 가격인가요?</summary><p>현재 용인·인천의 가격은 시연용 자료입니다. 현재 견적이나 실제 시장 평균이 아닙니다. 수집 시점과 출처를 함께 확인하고 실제 비용은 의료기관에서 확인해 주세요.</p></details></div></section><footer class="premium-footer"><div class="premium-container"><div class="footer-top"><div><span class="premium-wordmark">painkiller.</span><p>패인킬러 · 내 피부를 이해하는 첫걸음</p></div><button type="button" class="text-button" data-top>맨 위로</button></div><div class="footer-bottom"><p>상담 준비를 돕는 연구·교육용 서비스입니다.<br />정확한 진단과 시술 결정은 피부과 전문의와 상담하세요.</p></div></div></footer></div>
+  <main id="main-content" class="main-container" hidden><div class="app-topline"><button type="button" class="text-button" data-home>서비스 홈</button><span class="small-tag">사진은 기기 내 처리</span></div><div class="app-layout">
+    <nav class="journey" aria-label="분석 진행 단계">
+      <ol id="step-list">
+        <li data-step-label="1" aria-current="step"><button type="button" data-step-go="1"><span class="step-number">01</span><span class="step-text">이용 동의</span><span class="ux-step-state"></span></button></li>
+        <li data-step-label="2"><button type="button" data-step-go="2" disabled><span class="step-number">02</span><span class="step-text">사진 입력</span><span class="ux-step-state"></span></button></li>
+        <li data-step-label="3"><button type="button" data-step-go="3" disabled><span class="step-number">03</span><span class="step-text">분석 결과</span><span class="ux-step-state"></span></button></li>
+        <li data-step-label="4"><button type="button" data-step-go="4" disabled><span class="step-number">04</span><span class="step-text">시술 참고</span><span class="ux-step-state"></span></button></li>
+        <li data-step-label="5"><button type="button" data-step-go="5" disabled><span class="step-number">05</span><span class="step-text">지역 가격</span><span class="ux-step-state"></span></button></li>
       </ol>
-      <p id="step-status" role="status">1 / 5 · 이용 동의</p>
+      <div class="cb-journey-footer"><p id="step-status" class="ux-step-status" role="status">1 / 5 · 이용 동의</p><progress id="cb-journey-progress" max="5" value="1" aria-label="현재 이용 단계"></progress></div>
+    </nav>
 
-      <section data-step="1" aria-labelledby="consent-title">
-        <h2 id="consent-title" tabindex="-1">이용 동의</h2>
-        <p>여드름 흉터 사진을 분석하고, 유형별 시술 문헌과 지역별 공개 가격을 확인하는 상담 준비용 서비스입니다.</p>
-        <p>사진은 사용자 기기에서 처리하며 서버로 전송하지 않습니다. 사진과 분석 결과는 페이지를 닫거나 초기화하면 삭제됩니다. 모델 파일은 기기에 캐시합니다.</p>
-        <p>쉬운 설명을 요청할 때는 분류된 유형·확률과 선택 지역을 서버에 전달합니다. 서버가 시술·가격 자료를 조회하며, Gemini 사용 시 이 텍스트를 전달합니다. API 키는 서버에서 관리합니다.</p>
-        <p>연구·교육용 모델의 참고 결과입니다. 실제 흉터 유형과 시술 결정은 피부과 전문의와 상담하세요.</p>
-        <p><label><input id="consent" type="checkbox" /> 이미지의 기기 내 분석과 설명을 위한 분석 요약 처리에 동의합니다.</label></p>
-        <button id="begin" type="button" disabled>동의하고 시작</button>
-      </section>
+    <div class="app-stage">
 
-      <section data-step="2" hidden aria-labelledby="photo-title">
-        <h2 id="photo-title" tabindex="-1">사진 입력</h2>
-        <aside aria-labelledby="guide-title">
-          <h3 id="guide-title">촬영 가이드</h3>
-          <ul>
-            <li>밝고 고른 조명에서 흉터 부위에 초점을 맞추세요.</li>
-            <li>피부 질감과 흉터 경계가 보이는 거리에서 촬영하세요.</li>
-            <li>뷰티 필터·피부 보정 기능을 끄고 가림 없는 사진을 사용하세요.</li>
-            <li>흐리거나 어두운 사진은 검출 결과에 영향을 줄 수 있습니다.</li>
-          </ul>
-        </aside>
-        <form id="analyze-form">
-          <fieldset id="inputs">
-            <legend>흉터가 보이는 사진 한 장</legend>
-            <p><label>사진 <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" disabled /></label> <small>JPG·PNG·WebP, 20MiB 이하</small></p>
-            <p><button id="camera-button" type="button" disabled>카메라 촬영</button><input id="camera" type="file" accept="image/*" capture="environment" hidden /></p>
-            <details>
-              <summary>검출 설정</summary>
-              <p><label>검출 임계값 <input id="confidence" type="number" min="0.05" max="0.95" step="0.05" value="0.25" required /></label></p>
-              <p>기본값은 0.25입니다. 낮추면 검출 후보와 오탐이 늘어날 수 있습니다.</p>
-            </details>
-            <p><button id="start" type="submit" disabled>분석하기</button></p>
-          </fieldset>
-        </form>
-        <p id="model-info">모델 정보 확인 중…</p>
-        <p id="file-info"></p>
-        <p><button id="back-consent" type="button">이용 동의로</button></p>
-      </section>
+    <div id="region-controls" class="region-bar od-row" hidden>
+      <div class="od-field od-fill"><span class="eyebrow">상담 전 참고 자료</span><span>내 지역의 자료를 살펴보세요</span></div>
+      <label class="region-field" for="region">지역 선택<select id="region"></select></label>
+    </div>
 
-      <div id="analysis-controls" hidden>
-        <p><button id="cancel" type="button" disabled>분석 취소</button> <button id="reset" type="button">사진과 결과 지우기</button></p>
-      </div>
-      <p id="progress" role="status" aria-live="polite"></p>
-      <progress id="download-progress" hidden></progress>
-      <p id="error" role="alert"></p>
+    <div id="workspace" class="workspace" data-view="1" data-has-photo="false">
+      <div class="flow-panel">
+        <section data-step="1" aria-labelledby="consent-title" class="welcome">
+          <div class="welcome-intro"><h1 id="consent-title" tabindex="-1">사진은 내 기기에.<br /><em>이해는 한 걸음 더.</em></h1><p class="hero-description">사진과 분석 정보가 쓰이는 방식을<br />확인한 뒤 시작해 주세요.</p><p class="intro-note">동의는 언제든 해제할 수 있어요.</p></div>
+          <div class="consent-panel">
 
-      <section id="preview-section" hidden aria-label="사진과 흉터 위치">
-        <h2>사진과 흉터 위치</h2>
-        <canvas id="preview" style="max-width: 100%; height: auto; border: 1px solid;" aria-label="흉터 후보 위치가 표시되는 사진"></canvas>
-      </section>
+            <h2>안심하고 시작할 수 있도록</h2>
+            <p class="muted">사진과 분석 정보가 어떻게 쓰이는지 확인해 주세요.</p>
+            <div class="consent-facts">
+              <div class="consent-fact"><span class="fact-index">01</span><div class="od-field"><h3>사진은 기기 안에서 분석해요</h3><p>원본 사진을 서버로 보내지 않아요. 사진과 결과는 페이지를 닫거나 초기화하면 지워집니다.</p></div></div>
+              <div class="consent-fact"><span class="fact-index">02</span><div class="od-field"><h3>쉬운 설명은 요청할 때만</h3><p>유형·확률과 선택 지역을 서버에 보내요. AI 설명에는 관련 시술·가격 텍스트도 사용됩니다.</p></div></div>
+              <div class="consent-fact"><span class="fact-index">03</span><div class="od-field"><h3>결과는 상담을 위한 참고예요</h3><p>연구·교육용 모델로 오류가 있을 수 있어요. 가격은 실제 시장 평균이 아닌 시연용 자료입니다.</p></div></div>
+            </div>
+            <label class="consent-check" for="consent"><input id="consent" type="checkbox" /><span>기기 내 사진 분석과 쉬운 설명을 위한<br class="desktop-break" /> 분석 요약 처리에 동의합니다.</span></label>
+            <button id="begin" class="button primary full-width" type="button" disabled>동의하고 시작하기</button>
 
-      <section data-step="3" id="results" hidden aria-labelledby="results-title">
-        <h2 id="results-title" tabindex="-1">분석 결과</h2>
-        <p id="summary"></p>
-        <p id="timing"></p>
-        <div style="overflow-x: auto;"><table border="1"><caption>유형별 개수와 평균 확률</caption><thead><tr><th scope="col">유형</th><th scope="col">개수</th><th scope="col">평균 확률</th></tr></thead><tbody id="type-stats"></tbody></table></div>
-        <p><label>영역 선택 <select id="lesion-select"></select></label></p>
-        <div id="lesion-detail"></div>
-        <p id="analysis-notice"></p>
-        <p><button id="view-recommendations" type="button">시술 추천 보기</button> <button id="choose-another" type="button">다른 사진 선택</button></p>
-        <p><button id="download-json" type="button">분석 JSON 저장</button></p>
-        <p>검출이 없어도 흉터가 없다고 판단할 수 없습니다. Normal을 포함한 유형 구분과 확률에는 오류가 있을 수 있습니다.</p>
-      </section>
-
-      <div id="region-controls" hidden>
-        <p><label>지역 <select id="region"></select></label></p>
-      </div>
-
-      <section data-step="4" id="recommendations" hidden aria-labelledby="recommendations-title">
-        <h2 id="recommendations-title" tabindex="-1">시술 참고 정보</h2>
-        <p>모델 출력에 원본 추천 규칙을 적용한 상담 후보입니다. 실제 시술은 전문의와 상의하세요.</p>
-        <div id="treatments"></div>
-        <section aria-labelledby="explanation-title">
-          <h3 id="explanation-title">쉬운 설명</h3>
-          <button id="explain-button" type="button">쉬운 설명 보기</button>
-          <p id="explanation-source" role="status"></p>
-          <p id="explanation" aria-live="polite"></p>
-          <p>설명에 포함된 가격은 저장소의 시연용 자료를 기준으로 합니다.</p>
+          </div>
         </section>
-        <details><summary>추천 기준</summary><p>원본 저장소의 평균 확률 40%, Boxcar와 Ice pick 확률 차이 15%p 기준을 사용합니다. 모호한 영역은 두 유형의 합산 확률을 기준으로 별도 묶음에 표시합니다. 이 값은 기획서의 초기값이며 정답 데이터셋을 통한 최종값 확정은 별도 검증이 필요합니다.</p></details>
-        <p><button id="view-prices" type="button">지역 평균가 보기</button> <button id="back-results" type="button">분석 결과로</button></p>
-      </section>
 
-      <section data-step="5" id="prices" hidden aria-labelledby="prices-title">
-        <h2 id="prices-title" tabindex="-1">지역 가격</h2>
-        <p id="price-notice"></p>
-        <div id="price-treatments"></div>
-        <details id="price-info">
-          <summary>평균 시술 정보</summary>
-          <p>같은 지역·시술의 가장 최근 수집 월 자료를 사용합니다. 저장소에서 1회 정가로 분류한 값을 병원별로 집계하고, 병원 세 곳 이상부터 평균을 표시합니다. 행사 가격과 묶음·용량 단위 상품은 정가 평균에 섞지 않습니다.</p>
-          <p>정가 병원이 한두 곳이면 가격 범위와 표본 부족을, 자료가 없으면 미수집 상태를 표시합니다. 행사 최저가는 정가 평균과 따로 표시합니다. 가격 원문에서 표기명·금액·단위·행사 여부·기준 월·출처를 확인할 수 있습니다.</p>
-          <p>현재는 원본 저장소의 시연용 변환 자료입니다. 시술 분류 추정·패키지 환산·행사 가격의 정가 대입이 포함되어 실제 시장 평균으로 해석할 수 없습니다. 가격 갱신은 JSON 자료를 교체한 뒤 다시 배포하는 방식입니다.</p>
-          <p id="price-updated"></p>
-        </details>
-        <p><button id="back-recommendations" type="button">시술 정보로</button> <button id="prices-new-photo" type="button">새 사진 분석</button></p>
-      </section>
+        <section data-step="2" hidden aria-labelledby="photo-title">
+          <header class="section-heading"><h2 id="photo-title" tabindex="-1">내 피부가 잘 보이는 사진 한 장</h2><p>흉터 부위가 선명하게 보이는 사진을 선택해 주세요.</p></header>
+          <div id="feedback" class="feedback">
+      <div id="ux-analysis-progress" hidden><strong>내 기기에서 분석하고 있어요</strong><ol class="ux-loading-steps"><li data-phase="0">모델 준비</li><li data-phase="1">후보 위치 찾기</li><li data-phase="2">유형 분류</li></ol><p>이 화면을 열어 두세요. 처리 시간은 기기와 사진에 따라 달라요.</p></div><p id="progress" role="status" aria-live="polite"></p>
+      <progress id="download-progress" hidden aria-label="분석 진행률"></progress>
+      <p id="error" role="alert"></p>
+    <p id="ux-error-help" hidden>사진을 다시 선택하거나 ‘이 사진 분석하기’를 눌러 재시도해 주세요. 선택한 사진은 유지됩니다.</p><button id="cancel" class="button secondary" type="button" disabled hidden>분석 취소</button></div>
+          <form id="analyze-form" novalidate>
+            <fieldset id="inputs">
+              <legend class="sr-only">흉터가 보이는 사진 한 장</legend>
+              <aside class="photo-guide" aria-labelledby="guide-title"><h3 id="guide-title">이렇게 촬영하면 좋아요</h3><ul><li>밝고 고른 조명에서 흉터 부위에 초점을 맞춰 주세요.</li><li>피부 질감과 경계가 보이도록, 너무 멀지 않게 촬영해 주세요.</li><li>뷰티 필터와 피부 보정을 끄고 머리카락을 정리해 주세요.</li></ul></aside><div id="drop-zone" class="upload-zone">
+                <svg class="upload-icon od-icon" viewBox="0 0 64 64" width="64" height="64" fill="none" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="12" fill="#e4f5ef"/><rect x="18" y="19" width="28" height="25" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="27" cy="27" r="3" stroke="currentColor" stroke-width="2"/><path d="m19 39 8-8 6 6 5-5 7 7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                <h3 id="upload-title">분석할 사진을 선택해 주세요</h3>
+                <p>사진을 끌어 놓거나 아래 버튼으로 선택할 수 있어요</p>
+                <label class="button secondary file-picker" for="photo"><span data-photo-picker-label>사진 선택하기</span><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" disabled /></label>
+                <span class="upload-formats">JPG · PNG · WebP / 최대 20MiB</span>
+              </div>
+              <div class="camera-row"><button id="camera-button" class="text-button" type="button" disabled><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v13H4Z" stroke-linejoin="round"/><circle cx="12" cy="13" r="4"/></svg>카메라로 촬영</button><input id="camera" type="file" accept="image/*" capture="environment" hidden /></div>
+              <p id="file-info" class="file-info" role="status"></p><div id="cb-photo-slot"></div><p id="ux-photo-next" class="ux-next-hint">사진을 선택하면 미리보기와 분석 버튼이 활성화됩니다.</p>
+              <details class="advanced"><summary>고급 설정 · 기본값 권장</summary><label for="confidence">검출 임계값<input id="confidence" type="number" min="0.05" max="0.95" step="0.05" value="0.25" required /></label><p>기본값은 0.25입니다. 낮출수록 후보가 늘어나지만 잘못 검출할 가능성도 커집니다.</p></details>
+              <div class="action-row"><button id="start" aria-describedby="ux-photo-next" class="button primary" type="button" disabled>이 사진 분석하기</button><button id="cb-previous-result" class="button secondary" type="button" hidden>이전 분석 결과 보기</button><button id="back-consent" class="text-button" type="button">이전 단계</button></div>
+            </fieldset>
+          </form>
+          <div class="cb-model-note"><p id="model-info" class="technical-note" role="status">모델 정보를 확인하고 있어요.</p><button id="cb-model-retry" class="text-button" type="button" hidden>모델 정보 다시 불러오기</button></div>
 
-      <section id="references" hidden aria-labelledby="references-title">
-        <h2 id="references-title">근거 문헌</h2>
-        <ul id="reference-list"></ul>
-      </section>
-      <p id="medical-disclaimer">이 결과는 AI 모델의 참고용 분석이며 의료 진단이 아닙니다. 정확한 진단과 시술 결정은 피부과 전문의와 상담하세요.</p>
-    </main>
-    <script type="module" src="/web/main.ts"></script>
-  </body>
+        </section>
+
+        <section data-step="3" id="results" hidden aria-labelledby="results-title">
+          <header class="section-heading"><h2 id="results-title" tabindex="-1">사진 속 후보를 살펴봤어요</h2><p id="cb-result-description">먼저 사진에서 위치를 확인하고, 선택한 영역의 설명을 읽어 보세요.</p></header>
+          <div class="result-overview"><div class="od-stat"><span>전체 흉터 후보</span><strong><span id="result-count">—</span><small>개</small></strong></div><div class="od-stat"><span>패인 흉터 유형으로 분류</span><strong><span id="atrophic-count">—</span><small>개</small></strong></div></div>
+
+
+          <p id="ux-result-next" class="ux-next-hint" role="status"></p><div class="ux-result-grid"><div id="ux-result-photo-slot"><p class="cb-result-label">01 · 사진에서 후보 위치 확인</p></div><section id="ux-lesion-panel" aria-labelledby="ux-lesion-title"><p class="cb-result-label">02 · 선택한 영역의 특징 이해</p><div class="lesion-heading"><h3 id="ux-lesion-title">선택한 영역 이해하기</h3><label for="lesion-select">확인할 후보 영역</label><select id="lesion-select"></select></div>
+          <div id="lesion-detail"></div></section></div><details class="advanced ux-stats"><summary>유형별 후보 수와 확률 자세히 보기</summary><div class="stats-table"><table><caption>유형별 분석 요약</caption><thead><tr><th scope="col">흉터 유형</th><th scope="col">후보 수</th><th scope="col">평균 분류 확률</th></tr></thead><tbody id="type-stats"></tbody></table></div>
+          <p class="data-note">분류 확률은 모델의 출력값이며 진단 정확도를 뜻하지 않아요.</p></details>
+          <p id="analysis-notice" class="inline-notice" role="status"></p>
+          <div class="action-row"><button id="view-recommendations" class="button primary" type="button">시술 참고 정보 보기</button><button id="choose-another" class="text-button" type="button">다른 사진 선택</button></div>
+          <details class="advanced"><summary>분석 세부 정보 · 파일 저장</summary><p id="summary" class="technical-note"></p><p id="timing"></p><button id="download-json" class="button secondary" type="button">분석 JSON 저장</button></details>
+          <p class="data-note">검출되지 않았다고 흉터가 없는 것은 아닙니다. Normal을 포함한 모든 유형 구분에 오류가 있을 수 있습니다.</p>
+        </section>
+
+        <section data-step="4" id="recommendations" hidden aria-labelledby="recommendations-title">
+          <header class="section-heading"><h2 id="recommendations-title" tabindex="-1">상담 전에 알아두면 좋아요</h2><p>분석 결과와 문헌을 바탕으로 살펴볼 수 있는 시술 정보예요.<br class="desktop-break" /> 실제 시술의 적합성은 전문의와 함께 결정해 주세요.</p></header>
+          <div id="treatments" class="treatment-groups"></div>
+          <section class="explanation-panel" aria-labelledby="explanation-title"><div class="explanation-heading"><div><h3 id="explanation-title">어려운 말은 풀어서 설명해 드릴게요</h3></div><button id="explain-button" class="button secondary" type="button">쉬운 설명 보기</button></div><p class="muted">유형·확률과 지역을 서버로 보내 설명을 요청해요. 사진은 보내지 않아요.</p><p id="explanation-source" class="source-label" role="status"></p><p id="explanation" aria-live="polite"></p></section>
+          <details class="advanced"><summary>이 정보가 선택된 기준</summary><p>평균 확률 40%, Boxcar와 Ice pick의 확률 차이 15%p 기준을 사용합니다. 모호한 영역은 두 유형의 합산 확률로 별도 표시합니다. 원본 프로젝트의 초기 기준이며, 정답 데이터셋으로 최종 검증한 값은 아닙니다.</p></details>
+          <section class="consultation-notes" aria-labelledby="consultation-notes-title"><h3 id="consultation-notes-title">알아본 내용을, 나의 질문으로.</h3><p>궁금한 질문을 골라 복사해 두세요.</p><div class="consultation-checks"><label><input type="checkbox" data-consultation-question value="제 흉터의 유형과 깊이는 어떤 편인가요?"><span>제 흉터의 유형과 깊이는 어떤 편인가요?</span></label><label><input type="checkbox" data-consultation-question value="제 피부에 고려할 수 있는 시술과 주의점은 무엇인가요?"><span>제 피부에 고려할 수 있는 시술과 주의점은 무엇인가요?</span></label><label><input type="checkbox" data-consultation-question value="예상 횟수, 회복 기간과 실제 비용은 어떻게 되나요?"><span>예상 횟수, 회복 기간과 실제 비용은 어떻게 되나요?</span></label></div><div class="consultation-actions"><button type="button" class="button secondary" data-copy-questions disabled>선택한 질문 복사</button><p role="status" data-question-status>상담에서 물어볼 질문을 골라 주세요.</p></div><textarea data-question-copy-fallback aria-label="직접 복사할 상담 질문" rows="5" readonly hidden></textarea></section><div class="action-row"><button id="view-prices" class="button primary" type="button">시연용 지역 가격 보기</button><button id="back-results" class="text-button" type="button">분석 결과로</button></div>
+        </section>
+
+        <section data-step="5" id="prices" hidden aria-labelledby="prices-title">
+          <header class="section-heading"><h2 id="prices-title" tabindex="-1">가격 정보도 함께 살펴보세요</h2><p>상담 전에 참고할 수 있도록 지역별 자료를 모았어요.</p></header>
+          <div class="demo-notice"><span class="small-tag">시연용 자료</span><div class="od-field"><strong>실제 시장 평균이나 현재 견적이 아니에요</strong><p id="price-notice"></p></div></div>
+          <div class="price-toolbar"><label for="price-search">시술명으로 찾아보기<input id="price-search" type="search" placeholder="시술명 입력" autocomplete="off" /></label><p id="price-search-status" role="status"></p></div><p id="price-empty" class="inline-notice" hidden>일치하는 시술이 없어요. 검색어를 지워 전체 자료를 확인해 주세요.</p><div id="price-treatments" class="price-grid"></div>
+          <details id="price-info" class="advanced"><summary>가격은 어떻게 계산하나요?</summary><p>같은 지역·시술의 가장 최근 수집 월 자료를 사용합니다. 저장소에서 1회 정가로 분류한 값을 병원별로 집계하고, 병원 세 곳 이상일 때 평균을 표시합니다. 행사 가격과 묶음·용량 단위 상품은 별도로 표시합니다.</p><p>정가 병원이 한두 곳이면 가격 범위와 표본 부족을, 자료가 없으면 미수집 상태를 표시합니다. 시연 자료에는 시술 분류 추정·패키지 환산·행사 가격의 정가 대입이 포함되어 있습니다.</p><p id="price-updated"></p></details>
+          <div class="action-row"><button id="back-recommendations" class="button secondary" type="button">시술 정보로 돌아가기</button><button id="prices-new-photo" class="button primary" type="button">새 사진 분석</button></div>
+        </section>
+      </div>
+
+      <aside id="preview-section" class="preview-panel" hidden aria-label="사진과 흉터 후보 위치">
+        <div class="preview-heading"><h3>내 사진</h3><span class="small-tag">기기 내 처리</span></div>
+        <div class="canvas-frame"><canvas id="preview" class="od-media" aria-label="흉터 후보 위치가 표시되는 사진"></canvas></div>
+        <label class="box-toggle" for="show-boxes"><input type="checkbox" id="show-boxes" checked />흉터 후보 위치 표시</label>
+        <p class="data-note">사진의 표시 영역을 눌러 상세 결과를 확인하세요. 번호는 영역 선택 목록과 같아요.<br />모델이 놓치거나 잘못 찾은 영역이 있을 수 있습니다.</p>
+        <div class="preview-privacy"><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>이 사진은 서버로 전송되지 않아요</div>
+      </aside>
+    </div>
+
+    <div id="analysis-controls" class="analysis-controls" hidden><button id="reset" class="text-button danger" type="button">사진과 결과 지우기</button></div>
+    <details id="references" class="reference-panel" hidden><summary id="references-title">근거 문헌 살펴보기</summary><ul id="reference-list"></ul></details>
+    <footer class="page-footer"><p id="medical-disclaimer">패인킬러는 상담 준비를 돕는 연구·교육용 서비스입니다.<br class="mobile-break" /> 정확한 진단과 시술 결정은 피부과 전문의와 상담하세요.</p><span class="footer-brand">PAINKILLER</span></footer>
+  </div></div></main>
+
+  <dialog id="help-dialog" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title">패인킬러 이용 안내</h2><button id="help-close" class="icon-button" type="button" aria-label="이용 안내 닫기"><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><p>사진 입력 후 흉터 후보와 유형별 확률을 확인하고, 시술·지역 가격 자료로 상담을 준비할 수 있어요.</p><ol class="help-list"><li><strong>처음엔 모델을 준비해요.</strong> 첫 분석 전에 모델 파일을 내려받아요. 필요한 용량은 사진 입력 화면에서 안내하며, 기기 성능에 따라 분석 시간이 달라집니다.</li><li><strong>사진은 기기에서만 처리해요.</strong> 사진과 결과는 페이지를 닫거나 초기화하면 지워집니다.</li><li><strong>쉬운 설명은 선택 사항이에요.</strong> 요청 시 유형별 확률과 지역을 서버로 보내며, AI 설명 또는 기본 설명을 제공합니다.</li><li><strong>가격은 시연용이에요.</strong> 현재 용인·인천 자료가 있으며 현재 견적이나 시장 평균을 뜻하지 않습니다.</li></ol><p class="inline-notice">흉터 후보가 없거나 기준에 미달하면 시술과 가격 단계로 진행하지 않습니다. 결과는 진단이 아닙니다.</p></dialog>
+  <dialog id="ux-reset-dialog" aria-labelledby="ux-reset-title" aria-describedby="ux-reset-description"><h2 id="ux-reset-title">사진과 결과를 지울까요?</h2><p id="ux-reset-description">선택한 사진, 분석 결과와 쉬운 설명이 지워집니다. 지운 내용은 되돌릴 수 없어요.</p><div class="action-row"><button type="button" id="ux-reset-keep" class="button secondary" autofocus>계속 보기</button><button type="button" id="ux-reset-confirm" class="button primary">지우고 계속하기</button></div></dialog><script type="module" src="./web/cobalt-focus.ts"></script>
+<script type="module" src="./web/refined-clinic.ts"></script></body>
 </html>

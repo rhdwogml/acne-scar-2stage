@@ -1,0 +1,62 @@
+[
+  {
+    "id": "cobalt-water",
+    "query": "clear blue water ripples sunlight close up",
+    "status": "ok",
+    "provider": "pixabay",
+    "path": "assets/stock/cobalt-water.jpg",
+    "alt": "water, ripples, nature, wave, reflection, pool, blue, clear water",
+    "author": "ignartonosbg",
+    "authorUrl": "https://pixabay.com/users/ignartonosbg-21428489/",
+    "sourceUrl": "https://pixabay.com/photos/water-ripples-wave-reflection-pool-8228076/",
+    "license": "Pixabay Content License (https://pixabay.com/service/license-summary/)"
+  },
+  {
+    "id": "muse-portrait",
+    "query": "woman beauty portrait natural skin studio eyes closed",
+    "status": "ok",
+    "provider": "pexels",
+    "path": "assets/stock/muse-portrait.jpg",
+    "alt": "A studio portrait of a woman with stunning makeup and hair styling, eyes closed, showcasing beauty.",
+    "author": "Andrea Musto",
+    "authorUrl": "https://www.pexels.com/@andrea-musto-135941147",
+    "sourceUrl": "https://www.pexels.com/photo/portrait-of-brunette-woman-with-makeup-23891632/",
+    "license": "Pexels License (https://www.pexels.com/license/)"
+  },
+  {
+    "id": "cobalt-skin",
+    "query": "woman face natural skin portrait",
+    "status": "ok",
+    "provider": "pexels",
+    "path": "assets/stock/cobalt-skin.jpg",
+    "alt": "Elegant close-up portrait showcasing natural makeup on a woman's face, highlighting clear skin and graceful features.",
+    "author": "Alexander Krivitskiy",
+    "authorUrl": "https://www.pexels.com/@krivitskiy",
+    "sourceUrl": "https://www.pexels.com/photo/woman-in-close-up-15988655/",
+    "license": "Pexels License (https://www.pexels.com/license/)"
+  },
+  {
+    "id": "muse-natural",
+    "query": "woman face clean skin beauty portrait",
+    "status": "ok",
+    "provider": "pexels",
+    "path": "assets/stock/muse-natural.jpg",
+    "alt": "Portrait of a woman with clear skin in a white dress, showcasing elegance and beauty.",
+    "author": "Moni Rathnak",
+    "authorUrl": "https://www.pexels.com/@monirathnak",
+    "sourceUrl": "https://www.pexels.com/photo/elegant-beauty-portrait-with-clean-skin-in-white-dress-30797177/",
+    "license": "Pexels License (https://www.pexels.com/license/)"
+  },
+  {
+    "id": "atelier-landscape",
+    "query": "woman skincare face natural light",
+    "status": "ok",
+    "provider": "pixabay",
+    "path": "assets/stock/atelier-landscape.jpg",
+    "alt": "green, face, light, portrait, woman, person, people, model, skin, female, skincare, dark, shadow, shadows, attractive, young, beauty, black, darkness, mood, black light, black beauty, black model, black portrait, black dark, black lights, skincare, dark, dark, dark, shadow, black, black, black, black, black, darkness",
+    "author": "Nika_Akin",
+    "authorUrl": "https://pixabay.com/users/Nika_Akin-13521770/",
+    "sourceUrl": "https://pixabay.com/photos/green-face-light-portrait-woman-5124174/",
+    "license": "Pixabay Content License (https://pixabay.com/service/license-summary/)"
+  }
+]
