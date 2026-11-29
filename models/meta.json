@@ -1,0 +1,53 @@
+{
+  "stage2_model": "vit_cbam",
+  "yolo": {
+    "file": "yolo11n_scar.onnx",
+    "size": 640,
+    "stride": 32,
+    "names": [
+      "Boxcar Scar",
+      "ice pick Scar",
+      "Rolling Scar",
+      "Hypertrophic Scar",
+      "Normal Skin"
+    ],
+    "iou": 0.7,
+    "max_det": 300,
+    "pad_value": 114
+  },
+  "stage2": {
+    "file": "vit_cbam_scar.int8.onnx",
+    "size": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "classes": [
+      "Boxcar Scar",
+      "Hypertrophic Scar",
+      "Normal Skin",
+      "Rolling Scar",
+      "ice pick Scar"
+    ]
+  },
+  "labels": {
+    "Boxcar Scar": "Boxcar",
+    "ice pick Scar": "Ice pick",
+    "Rolling Scar": "Rolling",
+    "Hypertrophic Scar": "Hypertrophic/Keloid",
+    "Normal Skin": "Normal"
+  },
+  "labels_ko": {
+    "Boxcar Scar": "박스카",
+    "ice pick Scar": "아이스픽",
+    "Rolling Scar": "롤링",
+    "Hypertrophic Scar": "비후성·켈로이드성",
+    "Normal Skin": "정상 피부"
+  }
+}

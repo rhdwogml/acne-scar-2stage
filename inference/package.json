@@ -1,0 +1,17 @@
+{
+  "name": "painkiller-inference",
+  "private": true,
+  "type": "module",
+  "description": "브라우저 2단계 추론. web/ 이 생기면 onnxruntime-web 은 web/package.json 으로 옮긴다.",
+  "dependencies": {
+    "onnxruntime-web": "^1.22.0"
+  },
+  "devDependencies": {
+    "onnxruntime-node": "^1.22.0",
+    "esbuild": "^0.25.0"
+  },
+  "scripts": {
+    "test": "node --test \"*.test.ts\"",
+    "demo": "node demo/build.ts && node demo/serve.ts"
+  }
+}
