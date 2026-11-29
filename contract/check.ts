@@ -10,7 +10,7 @@ import type { InferenceResult, PriceFile, Recommendation, TreatmentMapping } fro
 
 const CLASSES = ["Boxcar", "Ice pick", "Rolling", "Hypertrophic/Keloid", "Normal"];
 const TYPES = CLASSES.filter((c) => c !== "Normal");
-const REGIONS = ["천안", "아산", "수원", "강남", "용인"];
+const REGIONS = ["천안", "아산", "수원", "강남", "용인", "인천"];
 const TREATMENTS = [
   "tca_cross", "punch_excision", "rf", "subcision", "filler", "nonablative_laser",
   "laser_resurfacing", "tca_peel", "steroid_injection", "pdl", "pdl_steroid_5fu",
@@ -93,7 +93,7 @@ export function checkRecommendation(r: any): Errors {
   const e: Errors = [];
   need(e, ["ok", "normal_only", "no_lesion", "below_threshold"].includes(r?.status), "status");
   need(e, is01(r?.params?.theta) && is01(r?.params?.delta), "params.theta·delta는 0~1");
-  need(e, REGIONS.includes(r?.region), "region은 천안·아산·수원·강남·용인 중 하나");
+  need(e, REGIONS.includes(r?.region), "region은 천안·아산·수원·강남·용인·인천 중 하나");
   need(e, typeof r?.disclaimer === "string" && r.disclaimer.length > 0, "disclaimer 필수 (의료 진단 아님 안내)");
   need(e, isNum(r?.n_ambiguous_lesions), "n_ambiguous_lesions는 숫자");
   (r?.type_stats ?? []).forEach((s: any, i: number) => {

@@ -141,8 +141,8 @@ export interface TreatmentMapping {
 
 /* ───────────────────────── 4. 가격 데이터 data/prices.json (전원 수집) ───────────────────────── */
 
-export type Region = "천안" | "아산" | "수원" | "강남" | "용인";
-export const REGIONS: readonly Region[] = ["천안", "아산", "수원", "강남", "용인"];
+export type Region = "천안" | "아산" | "수원" | "강남" | "용인" | "인천";
+export const REGIONS: readonly Region[] = ["천안", "아산", "수원", "강남", "용인", "인천"];
 
 /** 가격 한 건 = 한 병원의 한 시술 가격 한 줄 */
 export interface PriceEntry {
