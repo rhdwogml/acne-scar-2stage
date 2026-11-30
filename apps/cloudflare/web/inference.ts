@@ -1,5 +1,6 @@
 import { createInference } from '../source/inference/browser';
 import type { InferenceOptions, InferenceResult } from '../source/contract/types';
+import { mergeOverlaps } from './overlap';
 import { serviceUrl } from './service';
 import { assertSkinPhoto, dropNonSkinLesions, readSkinMask } from './skin-guard';
 
@@ -66,5 +67,6 @@ export async function analyzeImage(file: Blob, options: AnalyzeOptions = {}): Pr
     },
   });
   options.signal?.throwIfAborted();
-  return skin ? dropNonSkinLesions(result, skin) : result;
+  // 피부색이 부족한 큰 상자를 지운 뒤, 겹쳐 잡힌 후보를 정리한다.
+  return mergeOverlaps(skin ? dropNonSkinLesions(result, skin) : result);
 }

@@ -350,21 +350,27 @@ function draw() {
   context.drawImage(currentImage, 0, 0, preview.width, preview.height);
   if (!element<HTMLInputElement>('show-boxes').checked) return;
   const colors = scarColors();
-  currentResult?.lesions.forEach((lesion, index) => {
+  const lesions = currentResult?.lesions ?? [];
+  const selected = Number(lesionSelect.value);
+  // 이름표가 서로 덮지 않도록 선택하지 않은 후보에는 번호만 붙이고, 선택한 후보만 유형·확률까지 적어 맨 위에 그린다.
+  const drawLesion = (lesion: Lesion, index: number, active: boolean) => {
     const [x1, y1, x2, y2] = lesion.box.map((coordinate) => coordinate * scale);
-    context.lineWidth = index === Number(lesionSelect.value) ? 4 : 2;
+    context.lineWidth = active ? 4 : 2;
     context.strokeStyle = colors[lesion.class];
     context.strokeRect(x1, y1, x2 - x1, y2 - y1);
-    context.font = '14px sans-serif';
-    const label = `${index + 1} ${lesion.class} ${percentage(lesion.prob)}`;
+    context.font = active ? '14px sans-serif' : '12px sans-serif';
+    const label = active ? `${index + 1} ${lesion.class} ${percentage(lesion.prob)}` : `${index + 1}`;
+    const labelHeight = active ? 19 : 16;
     const labelWidth = Math.min(preview.width, context.measureText(label).width + 6);
     const labelX = Math.max(0, Math.min(x1, preview.width - labelWidth));
-    const labelY = Math.max(0, y1 - 19);
+    const labelY = Math.max(0, y1 - labelHeight);
     context.fillStyle = colors[lesion.class];
-    context.fillRect(labelX, labelY, labelWidth, 19);
+    context.fillRect(labelX, labelY, labelWidth, labelHeight);
     context.fillStyle = '#fff';
-    context.fillText(label, labelX + 3, labelY + 14, labelWidth - 6);
-  });
+    context.fillText(label, labelX + 3, labelY + labelHeight - 5, labelWidth - 6);
+  };
+  lesions.forEach((lesion, index) => { if (index !== selected) drawLesion(lesion, index, false); });
+  if (lesions[selected]) drawLesion(lesions[selected], selected, true);
 }
 
 function renderLesion(lesion: Lesion | undefined) {
