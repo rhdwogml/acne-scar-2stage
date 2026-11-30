@@ -214,9 +214,18 @@ export interface ImportOptions {
   category?: string;
 }
 
-/** --demo: 가격 기준을 1회로 맞춘다. N회 패키지면 [나눈 가격, "1회"] */
-export function demoUnit(price: number, unit: string, sessions: string): [number, string] {
-  const n = Number(unit.match(/^(\d+)회/)?.[1] ?? sessions.trim().match(/^\d+/)?.[0] ?? 1);
+/** --demo: 1회 가격이 이보다 비싸면 시연용 평균에서 뺀다 (여러 기기를 묶은 최고비용 등) */
+export const DEMO_MAX_PRICE = 2_000_000;
+
+/** 글자 안의 "N회" 중 가장 큰 N (예: "재생크림 포함 6회" → 6, "포텐자 3회 + 아쿠아필 3회 + 리투오 1회" → 3) */
+const maxSessions = (s: string) => Math.max(0, ...[...s.matchAll(/(\d+)\s*회/g)].map((m) => Number(m[1])));
+
+/**
+ * --demo: 가격 기준을 1회로 맞춘다. N회 패키지면 [나눈 가격, "1회"].
+ * 회수는 단위 → 시술 횟수 열 → 시술명 순서로 찾는다.
+ */
+export function demoUnit(price: number, unit: string, sessions: string, raw = ""): [number, string] {
+  const n = maxSessions(unit) || Number(sessions.trim().match(/^\d+/)?.[0] ?? 0) || maxSessions(raw) || 1;
   const per = n > 1 ? Math.round(price / n / 1000) * 1000 : price;
   return [Math.max(per, 1000), "1회"];
 }
@@ -284,7 +293,8 @@ export function importTable(table: Table, file: string, classify: ReturnType<typ
       const vat = get(r, "vat") || "미확인";
       res.vat[vat] = (res.vat[vat] ?? 0) + 1;
       const strictUnit = unitOf(get(r, "price_unit"), get(r, "sessions"), raw, c.bundle);
-      const [finalPrice, finalUnit] = opts.demo ? demoUnit(price, get(r, "price_unit"), get(r, "sessions")) : [price, strictUnit];
+      const [finalPrice, finalUnit] = opts.demo ? demoUnit(price, get(r, "price_unit"), get(r, "sessions"), raw) : [price, strictUnit];
+      if (opts.demo && finalPrice > DEMO_MAX_PRICE) { review(p, `시연용 상한(${DEMO_MAX_PRICE.toLocaleString("ko-KR")}원) 초과`, [c.treatment]); continue; }
       res.entries.push({
         region: region as Region,
         clinic,
