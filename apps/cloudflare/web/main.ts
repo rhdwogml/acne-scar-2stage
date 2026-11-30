@@ -676,7 +676,7 @@ async function runAnalysis() {
     const result = await analyzeImage(currentFile, {
       conf: Number(confidence.value), signal: controller.signal,
       onProgress: ({ stage, loaded, total }) => {
-        if (controller.signal.aborted || token !== revision) return;
+        if (operation !== controller || controller.signal.aborted || token !== revision) return;
         const messages = { download: '모델 다운로드 중', load: '모델 준비 중', detect: '흉터 위치 검출 중', classify: '흉터 유형 분류 중' };
         const amount = total ? stage === 'download'
           ? ` ${((loaded ?? 0) / 1024 / 1024).toFixed(1)} / ${(total / 1024 / 1024).toFixed(1)}MiB`
