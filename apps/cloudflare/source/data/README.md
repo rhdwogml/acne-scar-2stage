@@ -39,11 +39,13 @@ node data/import-prices.ts 인천_흉터치료_수집표.xlsx --region 인천
 - 지역 열이 없는 파일은 `--region`, 날짜 열이 없는 파일은 `--month 2026-11`로 채웁니다. 이 옵션들은 **뒤에 오는 파일에만** 적용되므로 파일마다 지역을 다르게 줄 수 있습니다.
 - 흉터와 무관한 시술이 섞인 파일은 `--category 흉터`로 "구분" 열에 "흉터"가 든 행만 씁니다.
 
-지금 `prices.json`을 만든 명령 (인천 + 용인, 시연용):
+지금 `prices.json`을 만든 명령 (인천 + 용인·강남·천안, 시연용). 용인·강남·천안 CSV는 팀원의 수집 스크립트 결과입니다. 지역 열이 있는 파일은 `--region`보다 그 열을 먼저 씁니다:
 
 ```powershell
-node data/import-prices.ts --demo --region 인천 인천_흉터치료_수집표_유효행.xlsx --region 용인 --category 흉터 yongin_derm_prices.csv
+node data/import-prices.ts --demo --region 인천 인천_흉터치료_수집표_유효행.xlsx --category 흉터 yongin_derm_prices.csv gangnam_derm_prices.csv cheonan_derm_prices.csv
 ```
+
+만든 뒤에는 앱이 읽는 사본에도 똑같이 복사합니다: `apps/cloudflare/source/data/prices.json`
 - 끝나면 시술별로 평균가가 나오는지(병원 3곳 이상) 표로 보여 줍니다. 엔진과 같은 규칙(`recommend/price.ts`)을 씁니다.
 
 ## 시연용 변환 (`--demo`)
@@ -58,6 +60,8 @@ node data/import-prices.ts 인천_흉터치료_수집표.xlsx --region 인천 --
 - 여러 시술이 섞인 상품은 이름에서 먼저 나온 시술로 칩니다.
 - N회 패키지는 N으로 나눠 1회 가격으로, 묶음·용량·횟수 미확인 상품도 1회로 칩니다.
 - 정가 없이 이벤트가만 있으면 그 가격을 정가로도 넣습니다.
+- 회수("N회")는 단위, 시술 횟수 열, 시술명 순서로 찾아 나눕니다 (예: "재생크림 포함 6회", "포텐자 올킬 5회").
+- 1회 가격이 2,000,000원을 넘으면 평균에서 빼고 확인 필요로 보냅니다 (여러 기기를 묶은 최고비용 등).
 
 ## 변환기가 알아서 하는 것
 
