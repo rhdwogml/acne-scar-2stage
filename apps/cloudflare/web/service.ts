@@ -4,7 +4,9 @@ export function serviceUrl(path: string): string {
   if (!path.startsWith('/') || path.startsWith('//')) {
     throw new Error('서비스 경로는 /로 시작해야 합니다.');
   }
-  if (!Capacitor.isNativePlatform()) return path;
+  if (!Capacitor.isNativePlatform()) {
+    return new URL(path.slice(1), new URL(import.meta.env.BASE_URL, location.href)).href;
+  }
 
   const configured = import.meta.env.VITE_SERVICE_ORIGIN;
   if (!configured) throw new Error('앱의 서비스 주소가 설정되지 않았습니다.');

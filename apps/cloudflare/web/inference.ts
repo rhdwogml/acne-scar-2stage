@@ -1,6 +1,7 @@
 import { createInference } from '../source/inference/browser';
 import type { InferenceOptions, InferenceResult } from '../source/contract/types';
 import { serviceUrl } from './service';
+import { assertSkinPhoto, dropNonSkinLesions, readSkinMask } from './skin-guard';
 
 interface ModelChunk {
   url: string;
@@ -40,7 +41,7 @@ export async function getModelInfo(): Promise<ModelInfo> {
 function getRunner() {
   runnerPromise ??= getModelInfo().then((info) => createInference({
     baseUrl: serviceUrl('/models'),
-    wasmPaths: new URL('/runtime/', location.href).href,
+    wasmPaths: new URL('runtime/', new URL(import.meta.env.BASE_URL, location.href)).href,
     cacheName: `painkiller-official-${info.source.commit}`,
   })).catch((reason) => {
     runnerPromise = undefined;
@@ -50,6 +51,10 @@ function getRunner() {
 }
 
 export async function analyzeImage(file: Blob, options: AnalyzeOptions = {}): Promise<InferenceResult> {
+  options.signal?.throwIfAborted();
+  // 피부가 아닌 사진은 모델을 받거나 돌리기 전에 거른다.
+  const skin = await readSkinMask(file);
+  if (skin) assertSkinPhoto(skin);
   options.signal?.throwIfAborted();
   const run = await getRunner();
   options.signal?.throwIfAborted();
@@ -61,5 +66,5 @@ export async function analyzeImage(file: Blob, options: AnalyzeOptions = {}): Pr
     },
   });
   options.signal?.throwIfAborted();
-  return result;
+  return skin ? dropNonSkinLesions(result, skin) : result;
 }

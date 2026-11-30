@@ -14,10 +14,13 @@
     "prebuild": "node scripts/copy-runtime.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "wrangler dev",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "npm run build:release && wrangler deploy",
     "android:prepare": "node scripts/prepare-android.mjs",
     "android:sync": "npm run android:prepare && cap sync android",
-    "android:open": "cap open android"
+    "android:open": "cap open android",
+    "prebuild:release": "node scripts/copy-runtime.mjs",
+    "build:release": "tsc --noEmit && vite build --mode release",
+    "prepare:deploy": "npm run build:release && wrangler deploy --dry-run"
   },
   "dependencies": {
     "@capacitor/android": "8.6.3",
