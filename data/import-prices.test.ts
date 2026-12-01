@@ -280,3 +280,17 @@ test("demo 분류: 이름만 '흉터 레이저'인 상품은 비박피성 레이
   }
   assert.equal(d("멀티셀+서브시전+TCA 1회").kind === "ok" && (d("멀티셀+서브시전+TCA 1회") as { treatment: string }).treatment, "subcision", "묶음은 그대로 서브시전");
 });
+
+test("demo 가격 기준: 회수가 단위 중간이나 시술명에 있어도 찾는다", () => {
+  assert.deepEqual(demoUnit(1164700, "재생크림 포함 6회", ""), [194000, "1회"]);
+  assert.deepEqual(demoUnit(3500000, "", "", "무통 포텐자 올킬 5회"), [700000, "1회"]);
+  assert.deepEqual(demoUnit(2700000, "", "", "포텐자N팁 3회 + 아쿠아필 3회 + 리투오 1회"), [900000, "1회"]);
+  assert.deepEqual(demoUnit(600000, "3회", "", "무통 포텐자 올킬 5회"), [200000, "1회"], "단위가 시술명보다 먼저");
+});
+
+test("demo: 1회 가격이 시연용 상한을 넘으면 평균에서 빼고 확인 필요로", () => {
+  const d = makeClassifier(mapping, rules, true);
+  const r = importTable([INC_HEAD, incRow("A", "포텐자 올인원", "1", "3500000", ""), incRow("B", "포텐자", "1", "200000", "")], "t", d, { region: "인천", demo: true });
+  assert.deepEqual(r.entries.map((e) => [e.clinic, e.price]), [["B", 200000]]);
+  assert.match(r.review[0].reason, /시연용 상한/);
+});
