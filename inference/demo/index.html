@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>브라우저 추론 시간 측정</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 16px; max-width: 900px; }
+    canvas { max-width: 100%; border: 1px solid #ccc; }
+    pre { background: #f4f4f4; padding: 8px; overflow: auto; max-height: 320px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>브라우저 추론 시간 측정</h1>
+  <p>사진은 이 기기 안에서만 처리하고 어디로도 보내지 않습니다. 첫 실행은 모델(약 100MB)을 내려받느라 오래 걸립니다.</p>
+  <input id="file" type="file" accept="image/*">
+  <p id="status">사진을 고르세요</p>
+  <h2>시간 (ms)</h2>
+  <pre id="timing"></pre>
+  <canvas id="view"></canvas>
+  <h2>결과 (InferenceResult)</h2>
+  <pre id="result"></pre>
+  <script type="module" src="/dist/main.js"></script>
+</body>
+</html>
