@@ -116,9 +116,6 @@ predict.py                  명령줄 추론
 train_stage2.py             2단계 모델 학습
 weights/yolo11n_scar.pt     1단계 가중치 (5 MB)
 weights/vit_cbam_scar.pt    2단계 ViT-CBAM 가중치 (328 MB)
-export/                     ONNX 변환·양자화·검증 (export/README.md)
-models/                     브라우저용 ONNX 모델 (YOLO11n 11 MB, ViT-CBAM INT8 90 MB)
-inference/                  브라우저 추론 코드와 시간 측정 페이지 (inference/README.md)
 ```
 
 학습 데이터와 얼굴 사진은 이 저장소에 넣지 않았습니다.

@@ -1,7 +1,0 @@
-# ONNX 변환·양자화·검증에 쓴 것 (추론만 할 때는 필요 없다)
--r ../requirements.txt
-onnx>=1.17
-onnxruntime>=1.20
-onnxslim
-onnxscript
-scikit-learn

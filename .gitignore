@@ -14,9 +14,3 @@ outputs/
 !web/**/*.jpg
 !web/**/*.jpeg
 !web/**/*.png
-
-# 웹·추론
-node_modules/
-inference/demo/dist/
-# 양자화 전 ONNX 는 344MB 라 올리지 않는다 (python export/export_onnx.py 로 다시 만든다)
-models/*.fp32.onnx

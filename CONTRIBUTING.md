@@ -22,7 +22,7 @@ git switch -c recommend/engine
 
 ```powershell
 node contract/check.ts
-node --test "recommend/*.test.ts" "explain/*.test.ts" "validate/*.test.ts" "data/*.test.ts" "inference/*.test.ts"
+node --test "recommend/*.test.ts" "explain/*.test.ts" "validate/*.test.ts" "data/*.test.ts"
 ```
 가격 데이터(`data/prices.json`)를 바꿨다면 `node contract/check.ts prices data/prices.json`도 통과해야 합니다. `web/`이 생기면 `npm run build`도 통과해야 합니다.
 
