@@ -152,14 +152,28 @@ function requestReset(event: Event) {
 
 const percentage = (value: number) => `${(value * 100).toFixed(1)}%`;
 const won = (value: number) => `${value.toLocaleString('ko-KR')}원`;
-const tokens = getComputedStyle(document.documentElement);
-const colors = {
-  Boxcar: tokens.getPropertyValue('--scar-boxcar').trim(),
-  'Ice pick': tokens.getPropertyValue('--scar-ice').trim(),
-  Rolling: tokens.getPropertyValue('--scar-rolling').trim(),
-  'Hypertrophic/Keloid': tokens.getPropertyValue('--scar-hypertrophic').trim(),
-  Normal: tokens.getPropertyValue('--scar-normal').trim(),
-};
+// 유형별 상자·이름표 색. [CSS 변수, 변수를 읽지 못했을 때 쓸 값(styles.css 의 값과 같다)]
+// 스크립트가 스타일시트보다 먼저 실행된 기기에서는 변수가 빈 값이라 상자가 검정, 이름표가 흰 바탕에 흰 글씨로 나왔다.
+// 그래서 한 번만 읽지 않고 그릴 때마다 읽으며, 비어 있으면 기본값을 쓴다.
+const colorTokens = {
+  Boxcar: ['--scar-boxcar', '#a33d6c'],
+  'Ice pick': ['--scar-ice', '#2b63a8'],
+  Rolling: ['--scar-rolling', '#00745b'],
+  'Hypertrophic/Keloid': ['--scar-hypertrophic', '#96501d'],
+  Normal: ['--scar-normal', '#58636b'],
+} as const;
+
+function scarColors(): Record<keyof typeof colorTokens, string> {
+  const tokens = getComputedStyle(document.documentElement);
+  const read = ([name, fallback]: readonly [string, string]) => tokens.getPropertyValue(name).trim() || fallback;
+  return {
+    Boxcar: read(colorTokens.Boxcar),
+    'Ice pick': read(colorTokens['Ice pick']),
+    Rolling: read(colorTokens.Rolling),
+    'Hypertrophic/Keloid': read(colorTokens['Hypertrophic/Keloid']),
+    Normal: read(colorTokens.Normal),
+  };
+}
 
 function textNode(tag: string, text: string): HTMLElement {
   const node = document.createElement(tag);
@@ -335,6 +349,7 @@ function draw() {
   if (!context) return;
   context.drawImage(currentImage, 0, 0, preview.width, preview.height);
   if (!element<HTMLInputElement>('show-boxes').checked) return;
+  const colors = scarColors();
   currentResult?.lesions.forEach((lesion, index) => {
     const [x1, y1, x2, y2] = lesion.box.map((coordinate) => coordinate * scale);
     context.lineWidth = index === Number(lesionSelect.value) ? 4 : 2;
