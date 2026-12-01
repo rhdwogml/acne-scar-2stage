@@ -1,6 +1,6 @@
 # 새 세션이 먼저 읽는 안내 (AI 에이전트용)
 
-LLM(Claude Code, Codex 등)으로 이 저장소에서 작업할 때 처음 읽는 문서입니다. 저장소 전체의 구조와 틀리기 쉬운 점을 한 장에 정리했습니다. 2026-12-02 기준이고, 브랜치와 PR 상태는 바뀔 수 있으니 `git fetch` 후 다시 확인하세요.
+LLM(Claude Code, Codex 등)으로 이 저장소에서 작업할 때 처음 읽는 문서입니다. 저장소 전체의 구조와 틀리기 쉬운 점을 한 장에 정리했습니다. 2026-12-02 기준(PR #1·#3·#5 병합 후)이고, 브랜치와 PR 상태는 바뀔 수 있으니 `git fetch` 후 다시 확인하세요.
 
 작업을 시작하기 전에 이 문서 다음으로 [`CONTRIBUTING.md`](CONTRIBUTING.md), [`contract/README.md`](contract/README.md), [`contract/types.ts`](contract/types.ts)를 읽습니다.
 
@@ -19,20 +19,18 @@ LLM(Claude Code, Codex 등)으로 이 저장소에서 작업할 때 처음 읽�
 
 ## 브랜치마다 내용이 다릅니다
 
-`main`에는 Python 파이프라인과 추천 엔진만 있습니다. **사이트 코드는 `main`에 없습니다.**
+**사이트 코드는 `main`에 없습니다.** `main`에는 Python 파이프라인, 추천 엔진, ONNX 변환·브라우저 추론 코드가 있고, 사이트는 `web/cloudflare-app`에 있습니다.
 
-| 브랜치 | 내용 | 상태 |
+| 브랜치 | 내용 | 비고 |
 |---|---|---|
-| `main` | Python 추론(`scar_pipeline/`), 가중치(Git LFS), 추천 엔진, 가격 데이터, 계약 파일 | 기본 브랜치 |
-| `model/onnx-export` | ONNX 변환·양자화(`export/`), ONNX 모델(`models/`), 브라우저 추론(`inference/`) | PR #1 열림 |
-| `web/cloudflare-app` | **배포되는 사이트.** `apps/cloudflare/` (Vite + TypeScript + Cloudflare Worker + Capacitor) | 배포 브랜치 |
+| `main` | Python 추론(`scar_pipeline/`), 가중치(Git LFS), 추천 엔진, 가격 데이터, 계약 파일, ONNX 변환(`export/`), ONNX 모델(`models/`), 브라우저 추론(`inference/`) | 기본 브랜치 |
+| `web/cloudflare-app` | **배포되는 사이트.** `apps/cloudflare/` (Vite + TypeScript + Cloudflare Worker + Capacitor). 피부 검사, 이름표 색 수정, 겹침 정리, 가격 지역 추가가 들어 있음 | 배포 브랜치. 병합해도 자동 배포되지 않고, 담당자가 직접 배포해야 사이트에 반영됨 |
+| `model/onnx-export` | `main`에 병합됨(PR #1) | 사이트 문서가 이 브랜치의 커밋 `34d9fa0`을 모델 출처로 적고 있어 지우지 않음 |
 | `design/cobalt-release` | 코발트 디자인 원본 | `web/cloudflare-app`에 통합됨 |
-| `web/skin-guard` | 피부가 아닌 사진 차단 | PR #2 열림. 내용은 `web/cloudflare-app`에 이미 통합됨 |
-| `web/fix-label-colors` | 상자 이름표 색 수정, 가격 지역 추가 | PR #3 열림 |
-| `web/overlap-cleanup` | 겹쳐 잡힌 후보 정리 | PR #5 열림 |
-| `docs/presentation` | 발표 자료 | PR #6 열림 |
+| `web/skin-guard` | 피부가 아닌 사진 차단 | `web/cloudflare-app`에 통합됨 |
+| `docs/presentation` | 발표 자료 | PR 확인 중 |
 
-사이트를 고치는 PR은 `main`이 아니라 **`web/cloudflare-app`** 을 대상으로 냅니다.
+사이트를 고치는 PR은 `main`이 아니라 **`web/cloudflare-app`** 을 대상으로 냅니다. PR의 현재 상태는 `gh pr list --state all`로 확인하세요.
 
 ## 어디에 무엇이 있나
 
@@ -47,12 +45,13 @@ LLM(Claude Code, Codex 등)으로 이 저장소에서 작업할 때 처음 읽�
 | 시술 매핑표, 가격 | `main` | `contract/data/treatments.json`, `data/prices.json` |
 | 쉬운 설명(Gemini) | `main` | `explain/` |
 | θ·δ 검증 도구 | `main` | `validate/collect_val.py`, `validate/sweep.ts` |
-| ONNX 변환·검증 | `model/onnx-export` | `export/export_onnx.py`, `export/verify_onnx.py`, `export/README.md` |
-| ONNX 모델과 전처리 값 | `model/onnx-export` | `models/*.onnx`, `models/meta.json` |
-| 전처리·후처리 기준 구현 | `model/onnx-export` | `inference/core.ts` |
+| ONNX 변환·검증 | `main` | `export/export_onnx.py`, `export/verify_onnx.py`, `export/README.md` |
+| ONNX 모델과 전처리 값 | `main` | `models/*.onnx`, `models/meta.json` |
+| 전처리·후처리 기준 구현 | `main` | `inference/core.ts` |
 | 사이트 화면 | `web/cloudflare-app` | `apps/cloudflare/index.html`, `apps/cloudflare/web/main.ts` |
 | 사이트의 추론 연결 | `web/cloudflare-app` | `apps/cloudflare/web/inference.ts` |
 | 피부 검사 | `web/cloudflare-app` | `apps/cloudflare/web/skin-guard.ts`, `apps/cloudflare/docs/skin-guard.md` |
+| 겹쳐 잡힌 후보 정리 | `web/cloudflare-app` | `apps/cloudflare/web/overlap.ts`, `apps/cloudflare/docs/overlap.md` |
 | Worker(API, 모델 전송) | `web/cloudflare-app` | `apps/cloudflare/worker/` |
 | 배포 방법 | `web/cloudflare-app` | `apps/cloudflare/DEPLOY.md` |
 
@@ -82,7 +81,7 @@ node --test "recommend/*.test.ts" "explain/*.test.ts" "validate/*.test.ts" "data
 cd apps/cloudflare; npm ci; npm run dev
 ```
 
-주소는 `http://127.0.0.1:5173`입니다. `localhost`로는 열리지 않습니다. 빌드 검사는 `npm run build`, 피부 검사 테스트는 `node --test web/skin-guard.test.mjs`입니다.
+주소는 `http://127.0.0.1:5173`입니다. `localhost`로는 열리지 않습니다. 빌드 검사는 `npm run build`, 테스트는 `node --test web/skin-guard.test.mjs web/overlap.test.mjs`입니다.
 
 가중치 없이 받으려면 `$env:GIT_LFS_SKIP_SMUDGE=1; git clone …`을 씁니다.
 
@@ -99,7 +98,7 @@ cd apps/cloudflare; npm ci; npm run dev
 - **가중치가 있는 2단계 모델은 ViT-CBAM뿐입니다.** README의 ResNet50 점수(0.773)는 비교 실험의 숫자이고 `weights/resnet50_scar.pt`는 없습니다. 서비스는 ViT-CBAM을 씁니다.
 
 **사이트**
-- `apps/cloudflare/source/inference/`는 `model/onnx-export`의 코드를 그대로 가져온 것이고 파일 해시가 `docs/verification.md`에 기록되어 있습니다. **고치지 마세요.** 결과를 거르는 코드(피부 검사, 겹침 정리)는 `apps/cloudflare/web/`에 두고 `web/inference.ts`에서 연결합니다.
+- `apps/cloudflare/source/inference/`는 이 저장소의 `inference/`(커밋 `34d9fa0`)를 그대로 가져온 것이고 파일 해시가 `docs/verification.md`에 기록되어 있습니다. **고치지 마세요.** 결과를 거르는 코드(피부 검사, 겹침 정리)는 `apps/cloudflare/web/`에 두고 `web/inference.ts`에서 연결합니다.
 - 사진은 기기 밖으로 나가지 않습니다. 서버(`/api/explain`)에는 유형별 확률과 지역만 보냅니다. 이 원칙을 깨는 변경을 하지 마세요.
 - 모델 파일은 25MiB 이하 조각으로 나뉘어 `public/models/`에 있고 `manifest.json`이 목록과 해시를 가집니다. 모델을 바꾸면 조각, `manifest.json`, `meta.json`, 그리고 `worker/index.ts`·`wrangler.jsonc`·`vite.config.ts`에 적힌 파일 이름을 함께 맞춰야 합니다.
 - `CONTRIBUTING.md`에는 Vercel이라고 적혀 있지만 실제 배포는 Cloudflare Workers입니다. `.onnx`를 Git LFS에 넣지 않는 규칙은 그대로 유효합니다.
